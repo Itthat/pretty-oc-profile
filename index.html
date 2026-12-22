@@ -15,9 +15,15 @@
 .nav-btn:hover{background:#f1f5f2}.nav-btn.active{background:#e8f3eb;color:#286b4e;font-weight:700}
 .main{flex:1;min-width:0;padding:38px clamp(18px,4vw,60px) 24px;max-width:1500px;margin:0 auto;width:100%}
 .topline,.list-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.page-title{font-size:26px;font-weight:700;margin:0}
-.home-intro{color:#758078;font-size:14px;line-height:1.8;margin:0 0 25px}.home-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px}
-.home-category{background:#fff;border:1px solid #e5ebe6;border-radius:14px;padding:28px 18px;text-align:center;color:#35443a;font-weight:600}
-.home-category:hover{border-color:#a9cbb5;background:#fbfdfb}
+.main-toolbar{display:flex;justify-content:flex-end;min-height:24px;margin-bottom:18px}
+.login-link{border:0;background:transparent;padding:2px 0;color:#68736c;font-size:14px;cursor:pointer}
+.login-link:hover{text-decoration:underline;color:#286b4e}
+.home-intro{color:#758078;font-size:14px;line-height:1.8;margin:0 0 25px}
+.home-banner{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9;margin:0 auto;overflow:hidden}
+.home-banner img{display:block;width:100%;height:100%;object-fit:cover}
+.home-upload{position:absolute;inset:0;display:block;cursor:pointer}
+.home-upload[hidden]{display:none}
+.home-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .list-head h2{font-size:19px;margin:0}.head-actions{display:flex;gap:8px;align-items:center}
 .btn{border:1px solid #dce5de;background:#fff;color:#46534b;padding:9px 14px;border-radius:9px}.btn:hover{background:#f3f7f4}
 .btn-primary{background:#397b59;border-color:#397b59;color:white}.btn-primary:hover{background:#2e684a}.btn-danger{color:#b34e4e;border-color:#efd6d6}
@@ -41,7 +47,7 @@
 textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:21px;padding-top:16px;border-top:1px solid #edf0ee}
 .helper{font-size:12px;color:#89938d;line-height:1.6}.status{font-size:13px;color:#748078;line-height:1.6}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#303b35;color:#fff;padding:11px 17px;border-radius:10px;font-size:13px;z-index:60;display:none;max-width:calc(100vw - 30px);text-align:center}.toast.show{display:block}
 @media(max-width:900px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sidebar{width:185px;flex-basis:185px}.main{padding:28px 22px}}
-@media(max-width:640px){.app{display:block}.sidebar{position:sticky;top:0;z-index:10;width:100%;height:auto;flex-direction:row;align-items:center;padding:8px 10px;overflow-x:auto}.brand{display:none}.nav-btn{white-space:nowrap;padding:10px 11px;font-size:13px}.main{padding:24px 15px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.home-categories{gap:8px}.home-category{padding:20px 8px;font-size:13px}.profile-fields,.form-grid{gap:11px}.modal{padding:17px}.topline{align-items:flex-start}.page-title{font-size:22px}}
+@media(max-width:640px){.app{display:block}.sidebar{position:sticky;top:0;z-index:10;width:100%;height:auto;flex-direction:row;align-items:center;padding:8px 10px;overflow-x:auto}.brand{display:none}.nav-btn{white-space:nowrap;padding:10px 11px;font-size:13px}.main{padding:24px 15px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.home-categories{gap:8px}.home-category-name{font-size:13px}.profile-fields,.form-grid{gap:11px}.modal{padding:17px}.topline{align-items:flex-start}.page-title{font-size:22px}}
 </style>
 </head>
 <body>
@@ -49,20 +55,23 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
   <aside class="sidebar">
     <div class="brand">PROFILE</div>
     <button class="nav-btn" id="mainNav">MAIN</button>
-    <button class="nav-btn active" data-category="pripara">아티초크</button>
+    <button class="nav-btn" data-category="pripara">아티초크</button>
     <button class="nav-btn" data-category="himipri">하즈에</button>
     <button class="nav-btn" data-category="onepri">하나노야</button>
   </aside>
   <main class="main">
+    <div class="main-toolbar"><button class="login-link" id="loginButton">로그인</button></div>
     <section id="homeView">
-      <div class="home-categories">
-        <button class="home-category" data-home-category="pripara">아티초크</button>
-        <button class="home-category" data-home-category="himipri">하즈에</button>
-        <button class="home-category" data-home-category="onepri">하나노야</button>
-      </div>
+     
+<div class="home-banner">
+  <img id="homeBannerImage" alt="메인 이미지" hidden>
+  <label class="home-upload" data-home-upload="banner" hidden>
+    <input type="file" accept="image/*" data-home-image="banner" aria-label="메인 이미지 업로드">
+  </label>
+</div>
     </section>
     <section id="categoryView" hidden>
-      <div class="topline"><h1 class="page-title" id="categoryTitle">아티초크</h1><button class="btn" id="loginButton">관리자 로그인</button></div>
+      <div class="topline"><h1 class="page-title" id="categoryTitle">아티초크</h1></div>
       <div class="list-head"><h2>캐릭터 목록</h2><div class="head-actions">
         <select class="sort-select" id="sortSelect" aria-label="정렬"><option value="manual">직접 순서</option><option value="name">이름순</option><option value="age">나이순</option></select>
         <button class="btn btn-primary" id="addCharacter" hidden>캐릭터 추가</button>
@@ -103,10 +112,10 @@ const PAGE='https://itthat.github.io/pretty-oc-profile/';
 const categoryNames={pripara:'아티초크',himipri:'하즈에',onepri:'하나노야'};
 const fields=[
  ['nameKo','이름'],['nameEnglish','이름 영문 표기'],['nameKanji','이름 한자 표기'],['activityName','활동명'],
- ['birthday','생일'],['gender','성별'],['age','나이'],['school','학교'],['department','학과 및 학년반'],['height','키'],['affiliation','소속'],
- ['parts','게임 파츠'],['appearance','외형 서술'],['personality','성격 키워드'],['strengths','장점'],['weaknesses','단점'],
+ ['birthday','생일'],['gender','성별'],['age','나이'],['school','학교'],['department','학년반'],['height','키'],['affiliation','소속'],
+ ['parts','파츠'],['appearance','외형'],['personality','성격'],['strengths','장점'],['weaknesses','단점'],
  ['likes','좋아하는 것'],['dislikes','싫어하는 것'],['hobbies','취미'],['skills','특기'],['family','가족관계'],
- ['backstory','배경서사'],['otherSettings','기타 설정'],['tmi','여담 / TMI']
+ ['backstory','배경서사'],['otherSettings','부가 설정'],['tmi','여담']
 ];
 let state={pripara:[],himipri:[],onepri:[]},activeCategory='pripara',currentId=null,editId=null,sessionToken=sessionStorage.getItem('pretty_oc_session')||'',sortMode='manual';
 let selectedImage=null,selectedImageUrl=null,existingImagePath=null;
@@ -118,9 +127,39 @@ function open(id){$('#'+id).classList.add('open')}function close(id){$('#'+id).c
 function headers(){return {'Content-Type':'application/json',...(sessionToken?{Authorization:'Bearer '+sessionToken}:{})}}
 async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{...headers(),...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||`서버 오류 (${r.status})`);return data}
 function rawImage(path){return `https://raw.githubusercontent.com/Itthat/pretty-oc-profile/main/${path}`}
+
+function renderHomeImages(){
+  const img=document.querySelector('#homeBannerImage');
+  img.hidden=true;
+  img.onload=()=>{img.hidden=false};
+  img.onerror=()=>{img.hidden=true};
+  img.src=rawImage('images/pripara/home.jpg')+`?t=${Date.now()}`;
+}
+async function uploadHomeImage(file){
+  if(!file||!file.type.startsWith('image/')){
+    toast('이미지 파일을 선택해 주세요.');
+    return;
+  }
+  if(file.size>15*1024*1024){
+    toast('이미지는 15MB 이하로 선택해 주세요.');
+    return;
+  }
+  try{
+    const blob=await compressImage(file);
+    const path='images/pripara/home.jpg';
+    await api('/api/images',{
+      method:'POST',
+      body:JSON.stringify({path,content:await blobBase64(blob)})
+    });
+    renderHomeImages();
+    toast('메인 이미지를 저장했습니다.');
+  }catch(e){
+    toast(e.message);
+  }
+}
 async function loadPublic(){const data=await api('/api/characters');const c=data.characters||{};state={pripara:Array.isArray(c.pripara)?c.pripara:[],himipri:Array.isArray(c.himipri)?c.himipri:[],onepri:Array.isArray(c.onepri)?c.onepri:[]};render()}
 async function checkSession(){if(!sessionToken){updateAdmin();return}try{const r=await api('/api/me');if(!r.loggedIn)throw new Error('expired');updateAdmin()}catch{sessionToken='';sessionStorage.removeItem('pretty_oc_session');updateAdmin()}}
-function updateAdmin(){const admin=!!sessionToken;$('#loginButton').textContent=admin?'로그아웃':'관리자 로그인';$('#addCharacter').hidden=!admin;$('#emptyAdd').hidden=!admin;$('#profileEdit').hidden=!admin;$('#profileDelete').hidden=!admin}
+function updateAdmin(){const admin=!!sessionToken;$('#loginButton').textContent=admin?'로그아웃':'로그인';document.querySelectorAll('[data-home-upload]').forEach(el=>el.hidden=!admin);$('#addCharacter').hidden=!admin;$('#emptyAdd').hidden=!admin;$('#profileEdit').hidden=!admin;$('#profileDelete').hidden=!admin}
 function randomState(){const b=crypto.getRandomValues(new Uint8Array(32));return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function handleOAuthReturn(){const u=new URL(location.href),code=u.searchParams.get('auth_code'),stateParam=u.searchParams.get('state');if(u.searchParams.has('login_error')){toast('GitHub 로그인에 실패했습니다. 다시 시도해 주세요.');history.replaceState({},'',PAGE);return}if(!code)return;
  const expected=sessionStorage.getItem('pretty_oc_oauth_state');if(!expected||expected!==stateParam){toast('로그인 확인 정보가 일치하지 않습니다. 다시 로그인해 주세요.');history.replaceState({},'',PAGE);return}
@@ -131,7 +170,7 @@ async function handleOAuthReturn(){const u=new URL(location.href),code=u.searchP
 async function login(){if(sessionToken){try{await api('/auth/logout',{method:'POST',body:'{}'})}catch{}sessionToken='';sessionStorage.removeItem('pretty_oc_session');updateAdmin();toast('로그아웃했습니다.');return}
  const st=randomState();sessionStorage.setItem('pretty_oc_oauth_state',st);location.href=API+'/auth/login?state='+st}
 function list(){return state[activeCategory]||[]}function displayName(c){return c.nameKo||c.nameJp||c.nameEnglish||'이름 미입력'}
-function render(){ $('#homeView').hidden=!!activeCategory;$('#categoryView').hidden=!activeCategory;document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===activeCategory));if(!activeCategory)return;
+function render(){ $('#homeView').hidden=!!activeCategory;$('#categoryView').hidden=!activeCategory;$('#mainNav').classList.toggle('active',!activeCategory);document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===activeCategory));if(!activeCategory){updateAdmin();return;}
  $('#categoryTitle').textContent=categoryNames[activeCategory];const items=list().slice();if(sortMode==='name')items.sort((a,b)=>displayName(a).localeCompare(displayName(b),'ja'));if(sortMode==='age')items.sort((a,b)=>(parseFloat(a.age)||999)-(parseFloat(b.age)||999));
  const grid=$('#characterGrid');grid.innerHTML='';$('#emptyState').hidden=items.length>0;grid.hidden=items.length===0;
  items.forEach(c=>{const b=document.createElement('button');b.className='character-card';b.dataset.id=c.id;const thumb=document.createElement('div');thumb.className='thumb';if(c.image){const im=document.createElement('img');im.src=rawImage(c.image);im.alt='';thumb.append(im)}else{const no=document.createElement('span');no.className='no-image';no.textContent='대표 이미지 없음';thumb.append(no)}const n=document.createElement('span');n.className='char-name';n.textContent=displayName(c);b.append(thumb,n);b.onclick=()=>showProfile(c.id);grid.append(b)});
@@ -151,13 +190,20 @@ async function saveCharacter(){const button=$('#saveCharacter');button.disabled=
  if(!editId)list().push(c);await api('/api/characters',{method:'PUT',body:JSON.stringify({characters:state})});close('editBackdrop');render();toast('캐릭터를 저장했습니다.')}
  catch(e){toast(e.message)}finally{button.disabled=false;button.textContent='저장'}}
 async function deleteCharacter(){const arr=list(),i=arr.findIndex(x=>x.id===currentId);if(i<0)return;const old=arr.splice(i,1)[0];try{await api('/api/characters',{method:'PUT',body:JSON.stringify({characters:state})});close('confirmBackdrop');close('profileBackdrop');render();toast('캐릭터를 삭제했습니다.')}catch(e){arr.splice(i,0,old);toast(e.message)}}
-document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>go(b.dataset.category));document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>go(b.dataset.homeCategory));
+document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>go(b.dataset.category));
+document.querySelectorAll('[data-home-image]').forEach(input=>{
+  input.onchange=()=>{
+    const file=input.files?.[0];
+    if(file)uploadHomeImage(file);
+    input.value='';
+  };
+});
 $('#mainNav').onclick=()=>{activeCategory=null;render()};$('#sortSelect').onchange=e=>{sortMode=e.target.value;render()};
 $('#loginButton').onclick=login;$('#addCharacter').onclick=$('#emptyAdd').onclick=()=>openEditor();
 $('#closeProfile').onclick=()=>close('profileBackdrop');$('#profileEdit').onclick=()=>{const id=currentId;close('profileBackdrop');openEditor(id)};
 $('#profileDelete').onclick=()=>open('confirmBackdrop');$('#closeEdit').onclick=$('#cancelEdit').onclick=()=>{close('editBackdrop');if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl)};
 $('#saveCharacter').onclick=saveCharacter;$('#closeConfirm').onclick=$('#cancelDelete').onclick=()=>close('confirmBackdrop');$('#confirmDelete').onclick=deleteCharacter;
-(async()=>{await handleOAuthReturn();try{await loadPublic()}catch(e){toast('캐릭터 목록을 불러오지 못했습니다: '+e.message)}await checkSession()})();
+(async()=>{renderHomeImages();await handleOAuthReturn();try{await loadPublic()}catch(e){toast('캐릭터 목록을 불러오지 못했습니다: '+e.message)}await checkSession()})();
 })();
 </script>
 </body>
