@@ -118,7 +118,7 @@ const fields=[
  ['likes','좋아하는 것'],['dislikes','싫어하는 것'],['hobbies','취미'],['skills','특기'],['family','가족관계'],
  ['backstory','배경서사'],['otherSettings','부가 설정'],['tmi','여담']
 ];
-let state={pripara:[],himipri:[],onepri:[]},activeCategory=null,currentId=null,editId=null,sessionToken=...,sortMode='manual';
+let state={pripara:[],himipri:[],onepri:[]},activeCategory=null,currentId=null,editId=null,sessionToken=sessionStorage.getItem('pretty_oc_session')||'',sortMode='manual';
 let selectedImage=null,selectedImageUrl=null,existingImagePath=null;
 const imageCache=new Map();
 const uid=()=>'c'+crypto.randomUUID();
