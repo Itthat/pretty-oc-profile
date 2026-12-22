@@ -8,141 +8,156 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{font-family:"IBM Plex Sans KR",sans-serif;color:#30363b;background:#f7f8f7;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f7f8f7}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{min-height:100vh;display:flex}.sidebar{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid #e7eae8;padding:28px 16px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh}
-.nav-btn{border:0;background:transparent;text-align:left;padding:13px 14px;border-radius:11px;color:#68716d;font-weight:500}.nav-btn:hover,.nav-btn.active{background:#e8f3ed;color:#286b4e;font-weight:700}
-.main{flex:1;min-width:0;padding:42px clamp(20px,4vw,64px) 24px;max-width:1500px;margin:0 auto}.topline,.list-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.page-title{font-size:26px;font-weight:700;margin:0}
-.notice{max-width:850px;line-height:1.75;color:#66716b;font-size:14px;margin:0 0 34px}.head-actions{display:flex;gap:9px;align-items:center}
-select,.input,textarea{width:100%;border:1px solid #dfe5e1;background:#fff;border-radius:9px;padding:11px 12px;color:#30363b;outline:none}select:focus,.input:focus,textarea:focus{border-color:#83b99b;box-shadow:0 0 0 3px #e7f3eb}
-.sort-select{width:auto;min-width:132px;padding:9px 10px;font-size:13px}.btn{border:1px solid #dfe5e1;background:#fff;color:#46514b;padding:10px 15px;border-radius:9px;font-weight:500}.btn:hover{background:#f5f8f6}.btn-primary{background:#397b59;border-color:#397b59;color:#fff}.btn-primary:hover{background:#2e684a}.btn-danger{color:#b34e4e;border-color:#efd6d6}.btn-small{padding:8px 12px;font-size:13px}
-.character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}.character-card{min-width:0;border:0;background:transparent;text-align:center;padding:0;color:inherit}.thumb{width:100%;aspect-ratio:3/4;border-radius:13px;background:#edf0ee;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid #e5e9e6}.thumb img{width:100%;height:100%;object-fit:contain}.char-name{display:block;margin-top:9px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.empty-state{border:1px dashed #d7dfd9;border-radius:14px;padding:52px 20px;text-align:center;color:#87918b}.footer{margin-top:60px;text-align:center;color:#929b95;font-size:11px;padding:16px}
-.modal-backdrop{position:fixed;inset:0;background:rgba(24,31,27,.48);display:none;align-items:center;justify-content:center;padding:22px;z-index:20}.modal-backdrop.open{display:flex}.modal{background:#fff;width:min(820px,100%);max-height:92vh;overflow:auto;border-radius:17px;box-shadow:0 20px 70px rgba(0,0,0,.18);padding:24px}.modal.narrow{width:min(500px,100%)}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.modal-head h2{font-size:20px;margin:0;font-weight:700}.icon-btn{width:36px;height:36px;border:0;background:#f1f3f2;border-radius:50%;font-size:21px;color:#606a64}
-.profile-images,.form-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}.profile-image{aspect-ratio:3/4;border-radius:12px;background:#f0f2f0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#909992;font-size:13px}.profile-image img{width:100%;height:100%;object-fit:contain}
-.profile-fields,.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{min-width:0}.field.full{grid-column:1/-1}.field-label{display:block;font-size:14px;font-weight:600;margin:0 0 7px}.field-value{min-height:43px;border:1px solid #e1e6e2;border-radius:9px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:14px}.field-value.blank{color:#a0a8a3}
-.section-label{grid-column:1/-1;font-weight:700;font-size:16px;padding:14px 0 0;border-top:1px solid #edf0ee}.form-grid textarea{min-height:78px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px;padding-top:17px;border-top:1px solid #edf0ee}
-.image-upload{aspect-ratio:3/4;border:1px dashed #cbd5ce;border-radius:12px;background:#f8faf8;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}.image-upload img{width:100%;height:100%;object-fit:contain}.image-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}.image-remove{position:absolute;right:8px;top:8px;border:0;background:rgba(30,38,33,.72);color:white;border-radius:50%;width:28px;height:28px}
-.connection-status{font-size:13px;color:#758079;line-height:1.6}.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#303b35;color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;z-index:60;display:none;max-width:calc(100vw - 32px);text-align:center}.toast.show{display:block}
-@media(max-width:900px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sidebar{width:185px;flex-basis:185px}.main{padding:30px 24px}}
-@media(max-width:640px){.app{display:block}.sidebar{position:sticky;top:0;z-index:10;width:100%;height:auto;flex-direction:row;padding:9px 12px;border-right:0;border-bottom:1px solid #e7eae8;overflow-x:auto}.nav-btn{white-space:nowrap;padding:10px 12px;font-size:13px}.main{padding:25px 16px 18px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.page-title{font-size:23px}.modal-backdrop{padding:10px}.modal{padding:18px;max-height:94vh}.profile-fields,.form-grid{gap:12px}.btn{padding:9px 11px;font-size:13px}}
+:root{font-family:"IBM Plex Sans KR",sans-serif;color:#303b35;background:#f7f9f7;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:flex}.sidebar{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid #e5ebe6;padding:26px 15px;display:flex;flex-direction:column;gap:9px;position:sticky;top:0;height:100vh}
+.brand{font-size:18px;font-weight:700;padding:5px 12px 22px}.nav-btn{border:0;background:transparent;text-align:left;padding:12px 14px;border-radius:10px;color:#68736c}
+.nav-btn:hover{background:#f1f5f2}.nav-btn.active{background:#e8f3eb;color:#286b4e;font-weight:700}
+.main{flex:1;min-width:0;padding:38px clamp(18px,4vw,60px) 24px;max-width:1500px;margin:0 auto;width:100%}
+.topline,.list-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.page-title{font-size:26px;font-weight:700;margin:0}
+.home-intro{color:#758078;font-size:14px;line-height:1.8;margin:0 0 25px}.home-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px}
+.home-category{background:#fff;border:1px solid #e5ebe6;border-radius:14px;padding:28px 18px;text-align:center;color:#35443a;font-weight:600}
+.home-category:hover{border-color:#a9cbb5;background:#fbfdfb}
+.list-head h2{font-size:19px;margin:0}.head-actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid #dce5de;background:#fff;color:#46534b;padding:9px 14px;border-radius:9px}.btn:hover{background:#f3f7f4}
+.btn-primary{background:#397b59;border-color:#397b59;color:white}.btn-primary:hover{background:#2e684a}.btn-danger{color:#b34e4e;border-color:#efd6d6}
+.btn:disabled{opacity:.55;cursor:wait}.sort-select,.input,textarea{width:100%;border:1px solid #dfe6e0;background:#fff;border-radius:9px;padding:10px 12px;color:#303b35;outline:none}
+.sort-select{width:auto;min-width:120px}.input:focus,textarea:focus,.sort-select:focus{border-color:#83b99b;box-shadow:0 0 0 3px #e7f3eb}
+.character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}.character-card{border:0;background:transparent;padding:0;text-align:center;color:inherit;min-width:0}
+.thumb{width:100%;aspect-ratio:1/1;border-radius:13px;background:#edf1ee;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid #e5eae6}
+.thumb img{width:100%;height:100%;object-fit:cover}.no-image{font-size:13px;color:#929b95}.char-name{display:block;margin-top:9px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty-state{border:1px dashed #d7dfd9;border-radius:14px;padding:48px 20px;text-align:center;color:#87918b}.empty-state p{margin:0 0 14px}
+.footer{margin-top:60px;text-align:center;color:#929b95;font-size:11px;padding:16px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(24,31,27,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.open{display:flex}
+.modal{background:#fff;width:min(820px,100%);max-height:94vh;overflow:auto;border-radius:16px;padding:23px;box-shadow:0 20px 70px #0002}.modal.narrow{width:min(460px,100%)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}.modal-head h2{font-size:20px;margin:0}
+.icon-btn{width:35px;height:35px;border:0;background:#f1f3f2;border-radius:50%;font-size:21px;color:#606a64}
+.profile-image,.image-upload{width:min(100%,360px);aspect-ratio:1/1;margin:0 auto 22px;border-radius:12px;background:#f0f3f0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#929b95}
+.profile-image img,.image-upload img{width:100%;height:100%;object-fit:cover}
+.image-upload{border:1px dashed #cbd5ce;position:relative;cursor:pointer}.image-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.image-upload .upload-label{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px}.image-remove{position:absolute;right:8px;top:8px;border:0;background:#26342cbb;color:#fff;border-radius:50%;width:29px;height:29px;z-index:2}
+.profile-fields,.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{min-width:0}.field.full{grid-column:1/-1}
+.field-label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}.field-value{min-height:42px;border:1px solid #e1e6e2;border-radius:9px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:14px}.field-value.blank{color:#a0a8a3}
+textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:21px;padding-top:16px;border-top:1px solid #edf0ee}
+.helper{font-size:12px;color:#89938d;line-height:1.6}.status{font-size:13px;color:#748078;line-height:1.6}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#303b35;color:#fff;padding:11px 17px;border-radius:10px;font-size:13px;z-index:60;display:none;max-width:calc(100vw - 30px);text-align:center}.toast.show{display:block}
+@media(max-width:900px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sidebar{width:185px;flex-basis:185px}.main{padding:28px 22px}}
+@media(max-width:640px){.app{display:block}.sidebar{position:sticky;top:0;z-index:10;width:100%;height:auto;flex-direction:row;align-items:center;padding:8px 10px;overflow-x:auto}.brand{display:none}.nav-btn{white-space:nowrap;padding:10px 11px;font-size:13px}.main{padding:24px 15px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.home-categories{gap:8px}.home-category{padding:20px 8px;font-size:13px}.profile-fields,.form-grid{gap:11px}.modal{padding:17px}.topline{align-items:flex-start}.page-title{font-size:22px}}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar">
-<button class="nav-btn" id="mainNav">MAIN</button>
-<button class="nav-btn active" data-category="pripara">프리파라</button>
-<button class="nav-btn" data-category="himipri">히미프리</button>
-<button class="nav-btn" data-category="onepri">오네프리</button>
-</aside>
-<main class="main">
-<section id="homeView">
-<p class="notice">본 사이트는 프리티 시리즈 기반 마이캐릭터를 백업하는 용도로, 캐릭터의 세계관과 설정이 원작과 큰 차이가 있을 수 있습니다.</p>
-<div class="character-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));max-width:850px">
-<button class="character-card" data-home-category="pripara"><div class="thumb"><span>프리파라</span></div><span class="char-name">프리파라</span></button>
-<button class="character-card" data-home-category="himipri"><div class="thumb"><span>히미프리</span></div><span class="char-name">히미프리</span></button>
-<button class="character-card" data-home-category="onepri"><div class="thumb"><span>오네프리</span></div><span class="char-name">오네프리</span></button>
-</div>
-</section>
-<section id="categoryView" hidden>
-<div class="topline"><h1 class="page-title" id="categoryTitle">프리파라</h1><div class="head-actions"><span id="loginStatus" class="connection-status">방문자 모드</span><button class="btn btn-small" id="loginButton">관리자 로그인</button><button class="btn btn-small" id="logoutButton" hidden>로그아웃</button></div></div>
-<div class="list-head"><h2>캐릭터 목록</h2><div class="head-actions"><select class="sort-select" id="sortSelect"><option value="manual">직접 순서</option><option value="name">이름순</option><option value="age">나이순</option></select><button class="btn btn-primary" id="addCharacter" hidden>＋ 캐릭터 추가</button></div></div>
-<div class="character-grid" id="characterGrid"></div>
-<div class="empty-state" id="emptyState" hidden>등록된 캐릭터가 없습니다.</div>
-</section>
-<footer class="footer">ⒸT-ARTS/OAP PROJECT · 개인 제작 비공식 사이트 · ChatGPT의 도움을 받아 제작했습니다.</footer>
-</main>
+  <aside class="sidebar">
+    <div class="brand">PROFILE</div>
+    <button class="nav-btn" id="mainNav">MAIN</button>
+    <button class="nav-btn active" data-category="pripara">아티초크</button>
+    <button class="nav-btn" data-category="himipri">하즈에</button>
+    <button class="nav-btn" data-category="onepri">하나노야</button>
+  </aside>
+  <main class="main">
+    <section id="homeView">
+      <div class="home-categories">
+        <button class="home-category" data-home-category="pripara">아티초크</button>
+        <button class="home-category" data-home-category="himipri">하즈에</button>
+        <button class="home-category" data-home-category="onepri">하나노야</button>
+      </div>
+    </section>
+    <section id="categoryView" hidden>
+      <div class="topline"><h1 class="page-title" id="categoryTitle">아티초크</h1><button class="btn" id="loginButton">관리자 로그인</button></div>
+      <div class="list-head"><h2>캐릭터 목록</h2><div class="head-actions">
+        <select class="sort-select" id="sortSelect" aria-label="정렬"><option value="manual">직접 순서</option><option value="name">이름순</option><option value="age">나이순</option></select>
+        <button class="btn btn-primary" id="addCharacter" hidden>캐릭터 추가</button>
+      </div></div>
+      <div class="character-grid" id="characterGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><p>등록된 캐릭터가 없습니다.</p><button class="btn btn-primary" id="emptyAdd" hidden>캐릭터 추가</button></div>
+    </section>
+    <footer class="footer">ⒸT-ARTS · 개인 제작 비공식 사이트 · ChatGPT의 도움을 받아 제작했습니다.</footer>
+  </main>
 </div>
 
 <div class="modal-backdrop" id="profileBackdrop"><div class="modal" role="dialog" aria-modal="true">
-<div class="modal-head"><h2 id="profileTitle">프로필</h2><button class="icon-btn" id="closeProfile">×</button></div>
-<div class="profile-images" id="profileImages"></div><div class="profile-fields" id="profileFields"></div>
-<div class="modal-actions"><button class="btn btn-danger" id="profileDelete" hidden>삭제</button><button class="btn btn-primary" id="profileEdit" hidden>수정</button></div>
+  <div class="modal-head"><h2 id="profileTitle">프로필</h2><button class="icon-btn" id="closeProfile">×</button></div>
+  <div class="profile-image" id="profileImage">대표 이미지 없음</div><div class="profile-fields" id="profileFields"></div>
+  <div class="modal-actions"><button class="btn btn-danger" id="profileDelete" hidden>삭제</button><button class="btn btn-primary" id="profileEdit" hidden>수정</button></div>
 </div></div>
 
 <div class="modal-backdrop" id="editBackdrop"><div class="modal" role="dialog" aria-modal="true">
-<div class="modal-head"><h2 id="editTitle">캐릭터 추가</h2><button class="icon-btn" id="closeEdit">×</button></div>
-<div class="form-images" id="formImages"></div><div class="form-grid" id="formFields"></div>
-<div class="modal-actions"><button class="btn" id="cancelEdit">취소</button><button class="btn btn-primary" id="saveCharacter">저장</button></div>
+  <div class="modal-head"><h2 id="editTitle">캐릭터 추가</h2><button class="icon-btn" id="closeEdit">×</button></div>
+  <div class="image-upload" id="imageUpload"><div class="upload-label"><span style="font-size:26px">＋</span><span>대표 이미지 선택</span></div><input type="file" id="imageInput" accept="image/*" aria-label="대표 이미지 선택"></div>
+  <p class="helper">대표 이미지는 한 장만 등록할 수 있습니다.</p>
+  <div class="form-grid" id="formFields"></div>
+  <div class="modal-actions"><button class="btn" id="cancelEdit">취소</button><button class="btn btn-primary" id="saveCharacter">저장</button></div>
 </div></div>
 
 <div class="modal-backdrop" id="confirmBackdrop"><div class="modal narrow" role="dialog" aria-modal="true">
-<div class="modal-head"><h2>캐릭터 삭제</h2><button class="icon-btn" id="closeConfirm">×</button></div><p>이 캐릭터를 삭제할까요?</p>
-<div class="modal-actions"><button class="btn" id="cancelDelete">취소</button><button class="btn btn-danger" id="confirmDelete">삭제</button></div>
+  <div class="modal-head"><h2>캐릭터 삭제</h2><button class="icon-btn" id="closeConfirm">×</button></div><p>이 캐릭터를 삭제할까요?</p>
+  <div class="modal-actions"><button class="btn" id="cancelDelete">취소</button><button class="btn btn-danger" id="confirmDelete">삭제</button></div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 (() => {
-"use strict";
-const API = "https://pretty-oc-profile-api.internalize.workers.dev";
-const OWNER = "Itthat";
-const REPO = "pretty-oc-profile";
-const $ = s => document.querySelector(s);
-const names = {pripara:"프리파라",himipri:"히미프리",onepri:"오네프리"};
-const sections = [
-["기본 정보",[
-["name","이름"],["nameEnglish","이름 영문 표기"],["nameKanji","이름 한자 표기"],["stageName","활동명"],["birthday","생일"],["gender","성별"],["age","나이"],["school","학교"],["classInfo","학과 및 학년반"],["height","키"],["affiliation","소속"]
-]],
-["외형 정보",[
-["parts","게임 파츠"],["appearance","외형 서술"]
-]],
-["성격",[
-["personality","성격 키워드"]
-]],
-["취향 및 특징",[
-["strengths","장점"],["weaknesses","단점"],["likes","좋아하는 것"],["dislikes","싫어하는 것"],["hobbies","취미"],["talents","특기"]
-]],
-["기타 설정",[
-["family","가족관계"],["backstory","배경서사"],["otherSettings","기타 설정"]
-]],
-["여담",[
-["trivia","여담 / TMI"]
-]]
+'use strict';
+const $=s=>document.querySelector(s);
+const API='https://pretty-oc-profile-api.internalize.workers.dev';
+const PAGE='https://itthat.github.io/pretty-oc-profile/';
+const categoryNames={pripara:'아티초크',himipri:'하즈에',onepri:'하나노야'};
+const fields=[
+ ['nameKo','이름'],['nameEnglish','이름 영문 표기'],['nameKanji','이름 한자 표기'],['activityName','활동명'],
+ ['birthday','생일'],['gender','성별'],['age','나이'],['school','학교'],['department','학과 및 학년반'],['height','키'],['affiliation','소속'],
+ ['parts','게임 파츠'],['appearance','외형 서술'],['personality','성격 키워드'],['strengths','장점'],['weaknesses','단점'],
+ ['likes','좋아하는 것'],['dislikes','싫어하는 것'],['hobbies','취미'],['skills','특기'],['family','가족관계'],
+ ['backstory','배경서사'],['otherSettings','기타 설정'],['tmi','여담 / TMI']
 ];
-let state={pripara:[],himipri:[],onepri:[]},activeCategory=null,currentId=null,editId=null;
-let token=sessionStorage.getItem("oc_admin_token")||"",sortMode="manual",pendingImages=[null,null],imageUrls=new Map();
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
-function modal(id,open){$("#"+id).classList.toggle("open",open)}
-async function api(path,options={}){const headers={...(options.headers||{})};if(token)headers.Authorization="Bearer "+token;if(options.body)headers["Content-Type"]="application/json";const r=await fetch(API+path,{...options,headers});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||"서버 요청에 실패했습니다 ("+r.status+")");return data}
-function updateAdminUI(){const admin=!!token;$("#loginStatus").textContent=admin?"관리자: "+OWNER:"방문자 모드";$("#loginButton").hidden=admin;$("#logoutButton").hidden=!admin;$("#addCharacter").hidden=!admin;$("#profileEdit").hidden=!admin;$("#profileDelete").hidden=!admin}
-function setCategory(cat){activeCategory=cat;sortMode="manual";$("#sortSelect").value="manual";render()}
-function render(){
-$("#homeView").hidden=!!activeCategory;$("#categoryView").hidden=!activeCategory;
-document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category===activeCategory));
-if(!activeCategory)return;
-$("#categoryTitle").textContent=names[activeCategory];
-let list=[...state[activeCategory]];
-if(sortMode==="name")list.sort((a,b)=>(a.name||"").localeCompare(b.name||"","ko"));
-if(sortMode==="age")list.sort((a,b)=>(Number(a.age)||999)-(Number(b.age)||999));
-$("#characterGrid").innerHTML="";$("#emptyState").hidden=list.length>0;$("#characterGrid").hidden=!list.length;
-for(const c of list){const b=document.createElement("button");b.className="character-card";const thumb=document.createElement("div");thumb.className="thumb";const p=(c.images||[])[0];if(p){const im=document.createElement("img");im.src=p.startsWith("http")?p:"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+REPO_BRANCH+"/"+p;thumb.append(im)}else thumb.textContent="대표 이미지 없음";const n=document.createElement("span");n.className="char-name";n.textContent=c.name||"이름 미입력";b.append(thumb,n);b.onclick=()=>showProfile(c.id);$("#characterGrid").append(b)}
+let state={pripara:[],himipri:[],onepri:[]},activeCategory='pripara',currentId=null,editId=null,sessionToken=sessionStorage.getItem('pretty_oc_session')||'',sortMode='manual';
+let selectedImage=null,selectedImageUrl=null,existingImagePath=null;
+const imageCache=new Map();
+const uid=()=>'c'+crypto.randomUUID();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+function open(id){$('#'+id).classList.add('open')}function close(id){$('#'+id).classList.remove('open')}
+function headers(){return {'Content-Type':'application/json',...(sessionToken?{Authorization:'Bearer '+sessionToken}:{})}}
+async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{...headers(),...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||`서버 오류 (${r.status})`);return data}
+function rawImage(path){return `https://raw.githubusercontent.com/Itthat/pretty-oc-profile/main/${path}`}
+async function loadPublic(){const data=await api('/api/characters');const c=data.characters||{};state={pripara:Array.isArray(c.pripara)?c.pripara:[],himipri:Array.isArray(c.himipri)?c.himipri:[],onepri:Array.isArray(c.onepri)?c.onepri:[]};render()}
+async function checkSession(){if(!sessionToken){updateAdmin();return}try{const r=await api('/api/me');if(!r.loggedIn)throw new Error('expired');updateAdmin()}catch{sessionToken='';sessionStorage.removeItem('pretty_oc_session');updateAdmin()}}
+function updateAdmin(){const admin=!!sessionToken;$('#loginButton').textContent=admin?'로그아웃':'관리자 로그인';$('#addCharacter').hidden=!admin;$('#emptyAdd').hidden=!admin;$('#profileEdit').hidden=!admin;$('#profileDelete').hidden=!admin}
+function randomState(){const b=crypto.getRandomValues(new Uint8Array(32));return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function handleOAuthReturn(){const u=new URL(location.href),code=u.searchParams.get('auth_code'),stateParam=u.searchParams.get('state');if(u.searchParams.has('login_error')){toast('GitHub 로그인에 실패했습니다. 다시 시도해 주세요.');history.replaceState({},'',PAGE);return}if(!code)return;
+ const expected=sessionStorage.getItem('pretty_oc_oauth_state');if(!expected||expected!==stateParam){toast('로그인 확인 정보가 일치하지 않습니다. 다시 로그인해 주세요.');history.replaceState({},'',PAGE);return}
+ try{const result=await api('/auth/exchange',{method:'POST',body:JSON.stringify({auth_code:code,state:stateParam})});sessionToken=result.token;sessionStorage.setItem('pretty_oc_session',sessionToken);toast('관리자 로그인에 성공했습니다.')}
+ catch(e){toast(e.message)}
+ finally{sessionStorage.removeItem('pretty_oc_oauth_state');history.replaceState({},'',PAGE);updateAdmin()}
 }
-const REPO_BRANCH="main";
-function field(label,value,full=true){const d=document.createElement("div");d.className="field"+(full?" full":"");const l=document.createElement("span");l.className="field-label";l.textContent=label;const v=document.createElement("div");v.className="field-value"+(!value?" blank":"");v.textContent=value||"";d.append(l,v);return d}
-function showProfile(id){const c=state[activeCategory].find(x=>x.id===id);if(!c)return;currentId=id;$("#profileTitle").textContent=c.name||"프로필";$("#profileImages").innerHTML="";for(let i=0;i<2;i++){const box=document.createElement("div");box.className="profile-image";const p=(c.images||[])[i];if(p){const im=document.createElement("img");im.src=p.startsWith("http")?p:"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+REPO_BRANCH+"/"+p;box.append(im)}else box.textContent="이미지가 없습니다.";$("#profileImages").append(box)}
-const root=$("#profileFields");root.innerHTML="";for(const [section,items] of sections){const h=document.createElement("div");h.className="section-label";h.textContent=section;root.append(h);for(const [key,label] of items)root.append(field(label,c[key]||"",true))}
-modal("profileBackdrop",true)}
-function makeInput(key,label,value){const d=document.createElement("div");d.className="field full";const l=document.createElement("label");l.className="field-label";l.textContent=label;l.htmlFor="f_"+key;const input=document.createElement(key==="parts"||["appearance","personality","strengths","weaknesses","likes","dislikes","hobbies","talents","family","backstory","otherSettings","trivia"].includes(key)?"textarea":"input");input.className="input";input.id="f_"+key;if(input.tagName==="TEXTAREA")input.rows=3;input.value=value||"";d.append(l,input);return d}
-function openEditor(id=null){editId=id;const c=id?state[activeCategory].find(x=>x.id===id):{};pendingImages=[null,null];$("#editTitle").textContent=id?"캐릭터 수정":"캐릭터 추가";const root=$("#formFields");root.innerHTML="";for(const [section,items] of sections){const h=document.createElement("div");h.className="section-label";h.textContent=section;root.append(h);for(const [key,label] of items)root.append(makeInput(key,label,c[key]))}renderImageInputs(c.images||[]);modal("editBackdrop",true)}
-function renderImageInputs(old=[]){const root=$("#formImages");root.innerHTML="";for(let i=0;i<2;i++){const box=document.createElement("div");box.className="image-upload";const p=pendingImages[i]||old[i];if(p instanceof Blob){const im=document.createElement("img");im.src=URL.createObjectURL(p);box.append(im)}else if(p){const im=document.createElement("img");im.src=p.startsWith("http")?p:"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+REPO_BRANCH+"/"+p;box.append(im)}else box.textContent=i===0?"대표 이미지 선택":"추가 이미지 선택";const input=document.createElement("input");input.type="file";input.accept="image/*";input.onchange=e=>{const f=e.target.files[0];if(f){if(f.size>5*1024*1024){toast("이미지는 5MB 이하로 선택해 주세요.");return}pendingImages[i]=f;renderImageInputs(old)}};box.append(input);root.append(box)}}
-function formData(){const obj={};for(const [,items] of sections)for(const [key] of items)obj[key]=$("#f_"+key).value.trim();return obj}
-async function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(blob)})}
-async function saveCharacter(){if(!token){toast("관리자 로그인이 필요합니다.");return}const btn=$("#saveCharacter");btn.disabled=true;try{const old=editId?state[activeCategory].find(x=>x.id===editId):null;const c={...(old||{}),...formData(),id:editId||("c"+crypto.randomUUID()),images:[...(old?.images||[null,null])]};for(let i=0;i<2;i++){if(pendingImages[i] instanceof Blob){const path=`images/${activeCategory}/${c.id}-${i+1}.jpg`;await api("/api/images",{method:"POST",body:JSON.stringify({path,content:await blobToBase64(pendingImages[i])})});c.images[i]="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/"+path}}
-if(!old)state[activeCategory].push(c);else Object.assign(old,c);await api("/api/characters",{method:"PUT",body:JSON.stringify({characters:state})});modal("editBackdrop",false);modal("profileBackdrop",false);render();toast("GitHub에 저장했습니다.")}catch(e){toast(e.message)}finally{btn.disabled=false}}
-async function deleteCharacter(){if(!token)return;const list=state[activeCategory],i=list.findIndex(c=>c.id===currentId);if(i<0)return;const removed=list.splice(i,1)[0];try{await api("/api/characters",{method:"PUT",body:JSON.stringify({characters:state})});modal("confirmBackdrop",false);modal("profileBackdrop",false);render();toast("캐릭터를 삭제했습니다.")}catch(e){list.splice(i,0,removed);toast(e.message)}}
-async function login(){const stateValue=Array.from(crypto.getRandomValues(new Uint8Array(32))).map(x=>x.toString(16).padStart(2,"0")).join("");sessionStorage.setItem("oc_oauth_state",stateValue);location.href=API+"/auth/login?state="+stateValue}
-async function handleAuthReturn(){const url=new URL(location.href),code=url.searchParams.get("auth_code"),returnedState=url.searchParams.get("state");if(!code&&!url.searchParams.has("login_error"))return;if(url.searchParams.has("login_error")){history.replaceState({},"",location.pathname);toast("GitHub 로그인에 실패했습니다. 관리자 계정인지 확인해 주세요.");return}const expected=sessionStorage.getItem("oc_oauth_state");history.replaceState({},"",location.pathname);sessionStorage.removeItem("oc_oauth_state");if(!expected||returnedState!==expected){toast("로그인 상태 확인에 실패했습니다.");return}try{const result=await api("/auth/exchange",{method:"POST",body:JSON.stringify({auth_code:code,state:returnedState})});token=result.token;sessionStorage.setItem("oc_admin_token",token);updateAdminUI();toast("관리자 로그인에 성공했습니다.");}catch(e){toast(e.message)}}
-async function loadPublic(){try{const data=await api("/api/characters");state={pripara:data.characters.pripara||[],himipri:data.characters.himipri||[],onepri:data.characters.onepri||[]}}catch(e){toast("캐릭터 목록을 불러오지 못했습니다: "+e.message)}render()}
-async function logout(){try{await api("/auth/logout",{method:"POST"})}catch{}token="";sessionStorage.removeItem("oc_admin_token");updateAdminUI();toast("로그아웃했습니다.")}
-document.querySelectorAll("[data-category]").forEach(b=>b.onclick=()=>setCategory(b.dataset.category));document.querySelectorAll("[data-home-category]").forEach(b=>b.onclick=()=>setCategory(b.dataset.homeCategory));
-$("#mainNav").onclick=()=>{activeCategory=null;render()};$("#sortSelect").onchange=e=>{sortMode=e.target.value;render()};$("#loginButton").onclick=login;$("#logoutButton").onclick=logout;$("#addCharacter").onclick=()=>openEditor();$("#saveCharacter").onclick=saveCharacter;
-$("#closeProfile").onclick=()=>modal("profileBackdrop",false);$("#profileEdit").onclick=()=>{modal("profileBackdrop",false);openEditor(currentId)};$("#profileDelete").onclick=()=>modal("confirmBackdrop",true);
-$("#closeEdit").onclick=$("#cancelEdit").onclick=()=>modal("editBackdrop",false);$("#closeConfirm").onclick=$("#cancelDelete").onclick=()=>modal("confirmBackdrop",false);$("#confirmDelete").onclick=deleteCharacter;
-updateAdminUI();handleAuthReturn().finally(loadPublic);
+async function login(){if(sessionToken){try{await api('/auth/logout',{method:'POST',body:'{}'})}catch{}sessionToken='';sessionStorage.removeItem('pretty_oc_session');updateAdmin();toast('로그아웃했습니다.');return}
+ const st=randomState();sessionStorage.setItem('pretty_oc_oauth_state',st);location.href=API+'/auth/login?state='+st}
+function list(){return state[activeCategory]||[]}function displayName(c){return c.nameKo||c.nameJp||c.nameEnglish||'이름 미입력'}
+function render(){ $('#homeView').hidden=!!activeCategory;$('#categoryView').hidden=!activeCategory;document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===activeCategory));if(!activeCategory)return;
+ $('#categoryTitle').textContent=categoryNames[activeCategory];const items=list().slice();if(sortMode==='name')items.sort((a,b)=>displayName(a).localeCompare(displayName(b),'ja'));if(sortMode==='age')items.sort((a,b)=>(parseFloat(a.age)||999)-(parseFloat(b.age)||999));
+ const grid=$('#characterGrid');grid.innerHTML='';$('#emptyState').hidden=items.length>0;grid.hidden=items.length===0;
+ items.forEach(c=>{const b=document.createElement('button');b.className='character-card';b.dataset.id=c.id;const thumb=document.createElement('div');thumb.className='thumb';if(c.image){const im=document.createElement('img');im.src=rawImage(c.image);im.alt='';thumb.append(im)}else{const no=document.createElement('span');no.className='no-image';no.textContent='대표 이미지 없음';thumb.append(no)}const n=document.createElement('span');n.className='char-name';n.textContent=displayName(c);b.append(thumb,n);b.onclick=()=>showProfile(c.id);grid.append(b)});
+ updateAdmin()}
+function go(cat){activeCategory=cat;sortMode='manual';$('#sortSelect').value='manual';render()}
+function showProfile(id){const c=list().find(x=>x.id===id);if(!c)return;currentId=id;$('#profileTitle').textContent=displayName(c);const box=$('#profileImage');box.innerHTML='';if(c.image){const im=document.createElement('img');im.src=rawImage(c.image);im.alt='대표 이미지';box.append(im)}else box.textContent='대표 이미지 없음';
+ const root=$('#profileFields');root.innerHTML='';fields.forEach(([key,label])=>{const d=document.createElement('div');d.className='field'+(['parts','appearance','personality','strengths','weaknesses','likes','dislikes','hobbies','skills','family','backstory','otherSettings','tmi'].includes(key)?' full':'');const l=document.createElement('span');l.className='field-label';l.textContent=label;const v=document.createElement('div');v.className='field-value'+(!c[key]?' blank':'');v.textContent=c[key]||'';d.append(l,v);root.append(d)});open('profileBackdrop')}
+function makeField(key,label,value){const d=document.createElement('div');const full=['parts','appearance','personality','strengths','weaknesses','likes','dislikes','hobbies','skills','family','backstory','otherSettings','tmi'].includes(key);d.className='field'+(full?' full':'');const l=document.createElement('label');l.className='field-label';l.textContent=label;l.htmlFor='f_'+key;let el;if(full){el=document.createElement('textarea');el.rows=3}else{el=document.createElement('input');el.type='text'}el.className='input';el.id='f_'+key;el.value=value||'';d.append(l,el);return d}
+function resetImagePreview(){if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=null;selectedImage=null;renderImageUpload()}
+function renderImageUpload(){const box=$('#imageUpload');box.innerHTML='';const src=selectedImageUrl||(existingImagePath?rawImage(existingImagePath):null);if(src){const im=document.createElement('img');im.src=src;im.alt='대표 이미지 미리보기';box.append(im);const rm=document.createElement('button');rm.type='button';rm.className='image-remove';rm.textContent='×';rm.onclick=e=>{e.preventDefault();e.stopPropagation();resetImagePreview();existingImagePath=null};box.append(rm)}else{const lab=document.createElement('div');lab.className='upload-label';lab.innerHTML='<span style="font-size:26px">＋</span><span>대표 이미지 선택</span>';box.append(lab)}const input=document.createElement('input');input.type='file';input.accept='image/*';input.setAttribute('aria-label','대표 이미지 선택');input.onchange=()=>{const f=input.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){toast('이미지 파일을 선택해 주세요.');return}if(f.size>15*1024*1024){toast('이미지는 15MB 이하로 선택해 주세요.');return}if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImage=f;selectedImageUrl=URL.createObjectURL(f);renderImageUpload()};box.append(input)}
+function openEditor(id=null){editId=id;selectedImage=null;if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=null;const c=id?list().find(x=>x.id===id):{};existingImagePath=c?.image||null;$('#editTitle').textContent=id?'캐릭터 수정':'캐릭터 추가';renderImageUpload();const root=$('#formFields');root.innerHTML='';fields.forEach(([key,label])=>root.append(makeField(key,label,c?.[key])));open('editBackdrop')}
+async function compressImage(file){const img=await createImageBitmap(file);const max=1000,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const blob=await new Promise(res=>canvas.toBlob(res,'image/jpeg',.88));if(!blob)throw new Error('이미지를 변환하지 못했습니다.');return blob}
+async function blobBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob)})}
+async function saveCharacter(){const button=$('#saveCharacter');button.disabled=true;button.textContent='저장 중…';try{const c=editId?list().find(x=>x.id===editId):{id:uid(),image:null};if(!c)throw new Error('캐릭터를 찾을 수 없습니다.');fields.forEach(([key])=>{c[key]=$('#f_'+key).value.trim()});
+ if(selectedImage){const blob=await compressImage(selectedImage);const path=`images/${activeCategory}/${c.id}.jpg`;await api('/api/images',{method:'POST',body:JSON.stringify({path,content:await blobBase64(blob)})});c.image=path}
+ else if(!existingImagePath)c.image=null;
+ if(!editId)list().push(c);await api('/api/characters',{method:'PUT',body:JSON.stringify({characters:state})});close('editBackdrop');render();toast('캐릭터를 저장했습니다.')}
+ catch(e){toast(e.message)}finally{button.disabled=false;button.textContent='저장'}}
+async function deleteCharacter(){const arr=list(),i=arr.findIndex(x=>x.id===currentId);if(i<0)return;const old=arr.splice(i,1)[0];try{await api('/api/characters',{method:'PUT',body:JSON.stringify({characters:state})});close('confirmBackdrop');close('profileBackdrop');render();toast('캐릭터를 삭제했습니다.')}catch(e){arr.splice(i,0,old);toast(e.message)}}
+document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>go(b.dataset.category));document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>go(b.dataset.homeCategory));
+$('#mainNav').onclick=()=>{activeCategory=null;render()};$('#sortSelect').onchange=e=>{sortMode=e.target.value;render()};
+$('#loginButton').onclick=login;$('#addCharacter').onclick=$('#emptyAdd').onclick=()=>openEditor();
+$('#closeProfile').onclick=()=>close('profileBackdrop');$('#profileEdit').onclick=()=>{const id=currentId;close('profileBackdrop');openEditor(id)};
+$('#profileDelete').onclick=()=>open('confirmBackdrop');$('#closeEdit').onclick=$('#cancelEdit').onclick=()=>{close('editBackdrop');if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl)};
+$('#saveCharacter').onclick=saveCharacter;$('#closeConfirm').onclick=$('#cancelDelete').onclick=()=>close('confirmBackdrop');$('#confirmDelete').onclick=deleteCharacter;
+(async()=>{await handleOAuthReturn();try{await loadPublic()}catch(e){toast('캐릭터 목록을 불러오지 못했습니다: '+e.message)}await checkSession()})();
 })();
 </script>
 </body>
