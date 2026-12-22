@@ -1,243 +1,149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>캐릭터 프로필</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #f7fbf9;
-  --surface: #ffffff;
-  --text: #263b34;
-  --muted: #82928b;
-  --line: #e4eee9;
-  --mint: #dff3e9;
-  --green: #6fae91;
-  --green-dark: #477e64;
-  --shadow: 0 14px 40px rgba(45, 85, 67, .12);
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  color: var(--text);
-  background: var(--bg);
-  font-family: "Pretendard", "Noto Sans KR", sans-serif;
-}
-button, input, textarea, select { font: inherit; }
-button { cursor: pointer; }
-.page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 54px 0 80px; }
-.character-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-}
-.character-card {
-  display: block;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  background: var(--surface);
-  box-shadow: 0 4px 16px rgba(45, 85, 67, .045);
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.character-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.character-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: contain;
-  background: #edf5f0;
-}
-.card-name { display: block; padding: 13px 14px 15px; font-size: 15px; font-weight: 650; }
-.empty-state {
-  grid-column: 1 / -1;
-  padding: 90px 20px;
-  text-align: center;
-  color: var(--muted);
-  border: 1px dashed #cbded3;
-  border-radius: 18px;
-  background: rgba(255,255,255,.65);
-}
-.backdrop {
-  position: fixed; inset: 0; z-index: 10;
-  display: none; align-items: center; justify-content: center;
-  padding: 28px; background: rgba(23, 37, 31, .55);
-}
-.backdrop.open { display: flex; }
-.profile-window {
-  position: relative;
-  width: min(980px, 100%);
-  max-height: min(900px, 92vh);
-  overflow: auto;
-  padding: 30px;
-  border-radius: 22px;
-  background: var(--surface);
-  box-shadow: 0 24px 80px rgba(0,0,0,.2);
-}
-.close-button {
-  position: sticky; top: 0; float: right; z-index: 2;
-  width: 38px; height: 38px; margin: -12px -12px 0 12px;
-  border: 0; border-radius: 50%; background: #edf5f0; color: var(--green-dark);
-  font-size: 22px;
-}
-.profile-top { display: grid; grid-template-columns: minmax(190px, 280px) 1fr; gap: 30px; clear: both; }
-.main-image {
-  width: 100%; aspect-ratio: 3 / 4; object-fit: contain;
-  border-radius: 15px; background: #edf5f0;
-}
-.profile-heading { margin: 4px 0 20px; font-size: clamp(24px, 4vw, 34px); }
-.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.info-item { padding: 12px 14px; border-radius: 11px; background: #f5faf7; min-width: 0; }
-.info-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 12px; }
-.info-value { overflow-wrap: anywhere; font-size: 14px; white-space: pre-wrap; }
-.profile-section { margin-top: 30px; padding-top: 23px; border-top: 1px solid var(--line); }
-.profile-section h3 { margin: 0 0 14px; font-size: 17px; }
-.section-text { margin: 0; color: #52645b; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
-.parts-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.part-image { width: 104px; aspect-ratio: 1; object-fit: contain; border-radius: 10px; background: #f1f6f3; border: 1px solid var(--line); }
-.keyword-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.keyword { padding: 7px 12px; border-radius: 999px; background: var(--mint); color: var(--green-dark); font-size: 13px; }
-@media (max-width: 700px) {
-  .page { width: min(100% - 24px, 560px); padding-top: 24px; }
-  .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-  .card-name { padding: 11px 12px 13px; font-size: 14px; }
-  .backdrop { padding: 10px; }
-  .profile-window { max-height: 95vh; padding: 19px; border-radius: 17px; }
-  .profile-top { grid-template-columns: 1fr; gap: 20px; }
-  .main-image { width: min(100%, 250px); margin: 0 auto; }
-  .info-grid { gap: 8px; }
-  .info-item { padding: 10px; }
-  .part-image { width: 76px; }
-}
+:root{font-family:"IBM Plex Sans KR",sans-serif;color:#30363b;background:#f7f8f7;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f7f8f7}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:flex}.sidebar{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid #e7eae8;padding:28px 16px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh}
+.nav-btn{border:0;background:transparent;text-align:left;padding:13px 14px;border-radius:11px;color:#68716d;font-weight:500}.nav-btn:hover,.nav-btn.active{background:#e8f3ed;color:#286b4e;font-weight:700}
+.main{flex:1;min-width:0;padding:42px clamp(20px,4vw,64px) 24px;max-width:1500px;margin:0 auto}.topline,.list-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.page-title{font-size:26px;font-weight:700;margin:0}
+.notice{max-width:850px;line-height:1.75;color:#66716b;font-size:14px;margin:0 0 34px}.head-actions{display:flex;gap:9px;align-items:center}
+select,.input,textarea{width:100%;border:1px solid #dfe5e1;background:#fff;border-radius:9px;padding:11px 12px;color:#30363b;outline:none}select:focus,.input:focus,textarea:focus{border-color:#83b99b;box-shadow:0 0 0 3px #e7f3eb}
+.sort-select{width:auto;min-width:132px;padding:9px 10px;font-size:13px}.btn{border:1px solid #dfe5e1;background:#fff;color:#46514b;padding:10px 15px;border-radius:9px;font-weight:500}.btn:hover{background:#f5f8f6}.btn-primary{background:#397b59;border-color:#397b59;color:#fff}.btn-primary:hover{background:#2e684a}.btn-danger{color:#b34e4e;border-color:#efd6d6}.btn-small{padding:8px 12px;font-size:13px}
+.character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}.character-card{min-width:0;border:0;background:transparent;text-align:center;padding:0;color:inherit}.thumb{width:100%;aspect-ratio:3/4;border-radius:13px;background:#edf0ee;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid #e5e9e6}.thumb img{width:100%;height:100%;object-fit:contain}.char-name{display:block;margin-top:9px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty-state{border:1px dashed #d7dfd9;border-radius:14px;padding:52px 20px;text-align:center;color:#87918b}.footer{margin-top:60px;text-align:center;color:#929b95;font-size:11px;padding:16px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(24,31,27,.48);display:none;align-items:center;justify-content:center;padding:22px;z-index:20}.modal-backdrop.open{display:flex}.modal{background:#fff;width:min(820px,100%);max-height:92vh;overflow:auto;border-radius:17px;box-shadow:0 20px 70px rgba(0,0,0,.18);padding:24px}.modal.narrow{width:min(500px,100%)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.modal-head h2{font-size:20px;margin:0;font-weight:700}.icon-btn{width:36px;height:36px;border:0;background:#f1f3f2;border-radius:50%;font-size:21px;color:#606a64}
+.profile-images,.form-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}.profile-image{aspect-ratio:3/4;border-radius:12px;background:#f0f2f0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#909992;font-size:13px}.profile-image img{width:100%;height:100%;object-fit:contain}
+.profile-fields,.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{min-width:0}.field.full{grid-column:1/-1}.field-label{display:block;font-size:14px;font-weight:600;margin:0 0 7px}.field-value{min-height:43px;border:1px solid #e1e6e2;border-radius:9px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:14px}.field-value.blank{color:#a0a8a3}
+.section-label{grid-column:1/-1;font-weight:700;font-size:16px;padding:14px 0 0;border-top:1px solid #edf0ee}.form-grid textarea{min-height:78px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px;padding-top:17px;border-top:1px solid #edf0ee}
+.image-upload{aspect-ratio:3/4;border:1px dashed #cbd5ce;border-radius:12px;background:#f8faf8;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}.image-upload img{width:100%;height:100%;object-fit:contain}.image-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}.image-remove{position:absolute;right:8px;top:8px;border:0;background:rgba(30,38,33,.72);color:white;border-radius:50%;width:28px;height:28px}
+.connection-status{font-size:13px;color:#758079;line-height:1.6}.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#303b35;color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;z-index:60;display:none;max-width:calc(100vw - 32px);text-align:center}.toast.show{display:block}
+@media(max-width:900px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sidebar{width:185px;flex-basis:185px}.main{padding:30px 24px}}
+@media(max-width:640px){.app{display:block}.sidebar{position:sticky;top:0;z-index:10;width:100%;height:auto;flex-direction:row;padding:9px 12px;border-right:0;border-bottom:1px solid #e7eae8;overflow-x:auto}.nav-btn{white-space:nowrap;padding:10px 12px;font-size:13px}.main{padding:25px 16px 18px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.page-title{font-size:23px}.modal-backdrop{padding:10px}.modal{padding:18px;max-height:94vh}.profile-fields,.form-grid{gap:12px}.btn{padding:9px 11px;font-size:13px}}
 </style>
 </head>
 <body>
-<main class="page">
-  <section class="character-grid" id="characterGrid" aria-label="캐릭터 목록">
-    <div class="empty-state">등록된 캐릭터가 없습니다.</div>
-  </section>
+<div class="app">
+<aside class="sidebar">
+<button class="nav-btn" id="mainNav">MAIN</button>
+<button class="nav-btn active" data-category="pripara">프리파라</button>
+<button class="nav-btn" data-category="himipri">히미프리</button>
+<button class="nav-btn" data-category="onepri">오네프리</button>
+</aside>
+<main class="main">
+<section id="homeView">
+<p class="notice">본 사이트는 프리티 시리즈 기반 마이캐릭터를 백업하는 용도로, 캐릭터의 세계관과 설정이 원작과 큰 차이가 있을 수 있습니다.</p>
+<div class="character-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));max-width:850px">
+<button class="character-card" data-home-category="pripara"><div class="thumb"><span>프리파라</span></div><span class="char-name">프리파라</span></button>
+<button class="character-card" data-home-category="himipri"><div class="thumb"><span>히미프리</span></div><span class="char-name">히미프리</span></button>
+<button class="character-card" data-home-category="onepri"><div class="thumb"><span>오네프리</span></div><span class="char-name">오네프리</span></button>
+</div>
+</section>
+<section id="categoryView" hidden>
+<div class="topline"><h1 class="page-title" id="categoryTitle">프리파라</h1><div class="head-actions"><span id="loginStatus" class="connection-status">방문자 모드</span><button class="btn btn-small" id="loginButton">관리자 로그인</button><button class="btn btn-small" id="logoutButton" hidden>로그아웃</button></div></div>
+<div class="list-head"><h2>캐릭터 목록</h2><div class="head-actions"><select class="sort-select" id="sortSelect"><option value="manual">직접 순서</option><option value="name">이름순</option><option value="age">나이순</option></select><button class="btn btn-primary" id="addCharacter" hidden>＋ 캐릭터 추가</button></div></div>
+<div class="character-grid" id="characterGrid"></div>
+<div class="empty-state" id="emptyState" hidden>등록된 캐릭터가 없습니다.</div>
+</section>
+<footer class="footer">ⒸT-ARTS/OAP PROJECT · 개인 제작 비공식 사이트 · ChatGPT의 도움을 받아 제작했습니다.</footer>
 </main>
-
-<div class="backdrop" id="profileBackdrop" aria-hidden="true">
-  <article class="profile-window" role="dialog" aria-modal="true" aria-label="캐릭터 프로필">
-    <button class="close-button" id="closeProfile" type="button" aria-label="닫기">×</button>
-    <div id="profileContent"></div>
-  </article>
 </div>
 
+<div class="modal-backdrop" id="profileBackdrop"><div class="modal" role="dialog" aria-modal="true">
+<div class="modal-head"><h2 id="profileTitle">프로필</h2><button class="icon-btn" id="closeProfile">×</button></div>
+<div class="profile-images" id="profileImages"></div><div class="profile-fields" id="profileFields"></div>
+<div class="modal-actions"><button class="btn btn-danger" id="profileDelete" hidden>삭제</button><button class="btn btn-primary" id="profileEdit" hidden>수정</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="editBackdrop"><div class="modal" role="dialog" aria-modal="true">
+<div class="modal-head"><h2 id="editTitle">캐릭터 추가</h2><button class="icon-btn" id="closeEdit">×</button></div>
+<div class="form-images" id="formImages"></div><div class="form-grid" id="formFields"></div>
+<div class="modal-actions"><button class="btn" id="cancelEdit">취소</button><button class="btn btn-primary" id="saveCharacter">저장</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="confirmBackdrop"><div class="modal narrow" role="dialog" aria-modal="true">
+<div class="modal-head"><h2>캐릭터 삭제</h2><button class="icon-btn" id="closeConfirm">×</button></div><p>이 캐릭터를 삭제할까요?</p>
+<div class="modal-actions"><button class="btn" id="cancelDelete">취소</button><button class="btn btn-danger" id="confirmDelete">삭제</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-/*
-  현재 파일은 화면 구조를 확인하기 위한 첫 번째 시안입니다.
-  캐릭터 등록/수정과 클라우드 저장, 관리자 로그인은 다음 단계에서 연결합니다.
-*/
-const characters = [];
-
-const grid = document.getElementById("characterGrid");
-const backdrop = document.getElementById("profileBackdrop");
-const profileContent = document.getElementById("profileContent");
-
-function escapeHTML(value = "") {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[char]);
+(() => {
+"use strict";
+const API = "https://pretty-oc-profile-api.internalize.workers.dev";
+const OWNER = "Itthat";
+const REPO = "pretty-oc-profile";
+const $ = s => document.querySelector(s);
+const names = {pripara:"프리파라",himipri:"히미프리",onepri:"오네프리"};
+const sections = [
+["기본 정보",[
+["name","이름"],["nameEnglish","이름 영문 표기"],["nameKanji","이름 한자 표기"],["stageName","활동명"],["birthday","생일"],["gender","성별"],["age","나이"],["school","학교"],["classInfo","학과 및 학년반"],["height","키"],["affiliation","소속"]
+]],
+["외형 정보",[
+["parts","게임 파츠"],["appearance","외형 서술"]
+]],
+["성격",[
+["personality","성격 키워드"]
+]],
+["취향 및 특징",[
+["strengths","장점"],["weaknesses","단점"],["likes","좋아하는 것"],["dislikes","싫어하는 것"],["hobbies","취미"],["talents","특기"]
+]],
+["기타 설정",[
+["family","가족관계"],["backstory","배경서사"],["otherSettings","기타 설정"]
+]],
+["여담",[
+["trivia","여담 / TMI"]
+]]
+];
+let state={pripara:[],himipri:[],onepri:[]},activeCategory=null,currentId=null,editId=null;
+let token=sessionStorage.getItem("oc_admin_token")||"",sortMode="manual",pendingImages=[null,null],imageUrls=new Map();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
+function modal(id,open){$("#"+id).classList.toggle("open",open)}
+async function api(path,options={}){const headers={...(options.headers||{})};if(token)headers.Authorization="Bearer "+token;if(options.body)headers["Content-Type"]="application/json";const r=await fetch(API+path,{...options,headers});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||"서버 요청에 실패했습니다 ("+r.status+")");return data}
+function updateAdminUI(){const admin=!!token;$("#loginStatus").textContent=admin?"관리자: "+OWNER:"방문자 모드";$("#loginButton").hidden=admin;$("#logoutButton").hidden=!admin;$("#addCharacter").hidden=!admin;$("#profileEdit").hidden=!admin;$("#profileDelete").hidden=!admin}
+function setCategory(cat){activeCategory=cat;sortMode="manual";$("#sortSelect").value="manual";render()}
+function render(){
+$("#homeView").hidden=!!activeCategory;$("#categoryView").hidden=!activeCategory;
+document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category===activeCategory));
+if(!activeCategory)return;
+$("#categoryTitle").textContent=names[activeCategory];
+let list=[...state[activeCategory]];
+if(sortMode==="name")list.sort((a,b)=>(a.name||"").localeCompare(b.name||"","ko"));
+if(sortMode==="age")list.sort((a,b)=>(Number(a.age)||999)-(Number(b.age)||999));
+$("#characterGrid").innerHTML="";$("#emptyState").hidden=list.length>0;$("#characterGrid").hidden=!list.length;
+for(const c of list){const b=document.createElement("button");b.className="character-card";const thumb=document.createElement("div");thumb.className="thumb";const p=(c.images||[])[0];if(p){const im=document.createElement("img");im.src=p.startsWith("http")?p:"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+REPO_BRANCH+"/"+p;thumb.append(im)}else thumb.textContent="대표 이미지 없음";const n=document.createElement("span");n.className="char-name";n.textContent=c.name||"이름 미입력";b.append(thumb,n);b.onclick=()=>showProfile(c.id);$("#characterGrid").append(b)}
 }
-
-function renderCharacters() {
-  if (!characters.length) {
-    grid.innerHTML = '<div class="empty-state">등록된 캐릭터가 없습니다.</div>';
-    return;
-  }
-  grid.innerHTML = characters.map((character, index) => `
-    <button class="character-card" type="button" data-index="${index}">
-      <img src="${character.image}" alt="">
-      <span class="card-name">${escapeHTML(character.name)}</span>
-    </button>
-  `).join("");
-}
-
-function infoItem(label, value) {
-  if (!value) return "";
-  return `<div class="info-item"><span class="info-label">${label}</span><div class="info-value">${escapeHTML(value)}</div></div>`;
-}
-
-function section(title, content) {
-  if (!content) return "";
-  return `<section class="profile-section"><h3>${title}</h3>${content}</section>`;
-}
-
-function openProfile(character) {
-  const info = character.info || {};
-  const infoHTML = [
-    infoItem("이름", info.name),
-    infoItem("영문 표기", info.englishName),
-    infoItem("한자 표기", info.kanjiName),
-    infoItem("활동명", info.stageName),
-    infoItem("생일", info.birthday),
-    infoItem("성별", info.gender),
-    infoItem("나이", info.age),
-    infoItem("학교", info.school),
-    infoItem("학과 및 학년반", info.classroom),
-    infoItem("키", info.height),
-    infoItem("소속", info.affiliation)
-  ].join("");
-
-  const parts = (character.parts || []).map(src =>
-    `<img class="part-image" src="${src}" alt="게임 파츠">`
-  ).join("");
-
-  const keywords = (character.personality || []).filter(Boolean).map(word =>
-    `<span class="keyword">${escapeHTML(word)}</span>`
-  ).join("");
-
-  profileContent.innerHTML = `
-    <div class="profile-top">
-      <img class="main-image" src="${character.image}" alt="${escapeHTML(character.name)} 대표 이미지">
-      <div>
-        <h2 class="profile-heading">${escapeHTML(character.name)}</h2>
-        <div class="info-grid">${infoHTML}</div>
-      </div>
-    </div>
-    ${section("외형", `<div class="parts-row">${parts}</div><p class="section-text" style="margin-top:14px">${escapeHTML(character.appearance || "")}</p>`)}
-    ${section("성격", `<div class="keyword-list">${keywords}</div>`)}
-    ${section("장점", `<p class="section-text">${escapeHTML(character.strengths || "")}</p>`)}
-    ${section("단점", `<p class="section-text">${escapeHTML(character.weaknesses || "")}</p>`)}
-    ${section("좋아하는 것", `<p class="section-text">${escapeHTML(character.likes || "")}</p>`)}
-    ${section("싫어하는 것", `<p class="section-text">${escapeHTML(character.dislikes || "")}</p>`)}
-    ${section("취미", `<p class="section-text">${escapeHTML(character.hobbies || "")}</p>`)}
-    ${section("특기", `<p class="section-text">${escapeHTML(character.skills || "")}</p>`)}
-    ${section("가족관계", `<p class="section-text">${escapeHTML(character.family || "")}</p>`)}
-    ${section("배경서사", `<p class="section-text">${escapeHTML(character.backstory || "")}</p>`)}
-    ${section("기타 설정", `<p class="section-text">${escapeHTML(character.settings || "")}</p>`)}
-    ${section("관계", `<div class="section-text">${(character.relationships || []).map(r => `<p>${escapeHTML(r.name)} — ${escapeHTML(r.description)}</p>`).join("")}</div>`)}
-    ${section("여담", `<p class="section-text">${escapeHTML(character.tmi || "")}</p>`)}
-  `;
-  backdrop.classList.add("open");
-  backdrop.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeProfile() {
-  backdrop.classList.remove("open");
-  backdrop.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-grid.addEventListener("click", event => {
-  const card = event.target.closest("[data-index]");
-  if (card) openProfile(characters[Number(card.dataset.index)]);
-});
-document.getElementById("closeProfile").addEventListener("click", closeProfile);
-backdrop.addEventListener("click", event => {
-  if (event.target === backdrop) closeProfile();
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && backdrop.classList.contains("open")) closeProfile();
-});
-
-renderCharacters();
+const REPO_BRANCH="main";
+function field(label,value,full=true){const d=document.createElement("div");d.className="field"+(full?" full":"");const l=document.createElement("span");l.className="field-label";l.textContent=label;const v=document.createElement("div");v.className="field-value"+(!value?" blank":"");v.textContent=value||"";d.append(l,v);return d}
+function showProfile(id){const c=state[activeCategory].find(x=>x.id===id);if(!c)return;currentId=id;$("#profileTitle").textContent=c.name||"프로필";$("#profileImages").innerHTML="";for(let i=0;i<2;i++){const box=document.createElement("div");box.className="profile-image";const p=(c.images||[])[i];if(p){const im=document.createElement("img");im.src=p.startsWith("http")?p:"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+REPO_BRANCH+"/"+p;box.append(im)}else box.textContent="이미지가 없습니다.";$("#profileImages").append(box)}
+const root=$("#profileFields");root.innerHTML="";for(const [section,items] of sections){const h=document.createElement("div");h.className="section-label";h.textContent=section;root.append(h);for(const [key,label] of items)root.append(field(label,c[key]||"",true))}
+modal("profileBackdrop",true)}
+function makeInput(key,label,value){const d=document.createElement("div");d.className="field full";const l=document.createElement("label");l.className="field-label";l.textContent=label;l.htmlFor="f_"+key;const input=document.createElement(key==="parts"||["appearance","personality","strengths","weaknesses","likes","dislikes","hobbies","talents","family","backstory","otherSettings","trivia"].includes(key)?"textarea":"input");input.className="input";input.id="f_"+key;if(input.tagName==="TEXTAREA")input.rows=3;input.value=value||"";d.append(l,input);return d}
+function openEditor(id=null){editId=id;const c=id?state[activeCategory].find(x=>x.id===id):{};pendingImages=[null,null];$("#editTitle").textContent=id?"캐릭터 수정":"캐릭터 추가";const root=$("#formFields");root.innerHTML="";for(const [section,items] of sections){const h=document.createElement("div");h.className="section-label";h.textContent=section;root.append(h);for(const [key,label] of items)root.append(makeInput(key,label,c[key]))}renderImageInputs(c.images||[]);modal("editBackdrop",true)}
+function renderImageInputs(old=[]){const root=$("#formImages");root.innerHTML="";for(let i=0;i<2;i++){const box=document.createElement("div");box.className="image-upload";const p=pendingImages[i]||old[i];if(p instanceof Blob){const im=document.createElement("img");im.src=URL.createObjectURL(p);box.append(im)}else if(p){const im=document.createElement("img");im.src=p.startsWith("http")?p:"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+REPO_BRANCH+"/"+p;box.append(im)}else box.textContent=i===0?"대표 이미지 선택":"추가 이미지 선택";const input=document.createElement("input");input.type="file";input.accept="image/*";input.onchange=e=>{const f=e.target.files[0];if(f){if(f.size>5*1024*1024){toast("이미지는 5MB 이하로 선택해 주세요.");return}pendingImages[i]=f;renderImageInputs(old)}};box.append(input);root.append(box)}}
+function formData(){const obj={};for(const [,items] of sections)for(const [key] of items)obj[key]=$("#f_"+key).value.trim();return obj}
+async function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(blob)})}
+async function saveCharacter(){if(!token){toast("관리자 로그인이 필요합니다.");return}const btn=$("#saveCharacter");btn.disabled=true;try{const old=editId?state[activeCategory].find(x=>x.id===editId):null;const c={...(old||{}),...formData(),id:editId||("c"+crypto.randomUUID()),images:[...(old?.images||[null,null])]};for(let i=0;i<2;i++){if(pendingImages[i] instanceof Blob){const path=`images/${activeCategory}/${c.id}-${i+1}.jpg`;await api("/api/images",{method:"POST",body:JSON.stringify({path,content:await blobToBase64(pendingImages[i])})});c.images[i]="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/"+path}}
+if(!old)state[activeCategory].push(c);else Object.assign(old,c);await api("/api/characters",{method:"PUT",body:JSON.stringify({characters:state})});modal("editBackdrop",false);modal("profileBackdrop",false);render();toast("GitHub에 저장했습니다.")}catch(e){toast(e.message)}finally{btn.disabled=false}}
+async function deleteCharacter(){if(!token)return;const list=state[activeCategory],i=list.findIndex(c=>c.id===currentId);if(i<0)return;const removed=list.splice(i,1)[0];try{await api("/api/characters",{method:"PUT",body:JSON.stringify({characters:state})});modal("confirmBackdrop",false);modal("profileBackdrop",false);render();toast("캐릭터를 삭제했습니다.")}catch(e){list.splice(i,0,removed);toast(e.message)}}
+async function login(){const stateValue=Array.from(crypto.getRandomValues(new Uint8Array(32))).map(x=>x.toString(16).padStart(2,"0")).join("");sessionStorage.setItem("oc_oauth_state",stateValue);location.href=API+"/auth/login?state="+stateValue}
+async function handleAuthReturn(){const url=new URL(location.href),code=url.searchParams.get("auth_code"),returnedState=url.searchParams.get("state");if(!code&&!url.searchParams.has("login_error"))return;if(url.searchParams.has("login_error")){history.replaceState({},"",location.pathname);toast("GitHub 로그인에 실패했습니다. 관리자 계정인지 확인해 주세요.");return}const expected=sessionStorage.getItem("oc_oauth_state");history.replaceState({},"",location.pathname);sessionStorage.removeItem("oc_oauth_state");if(!expected||returnedState!==expected){toast("로그인 상태 확인에 실패했습니다.");return}try{const result=await api("/auth/exchange",{method:"POST",body:JSON.stringify({auth_code:code,state:returnedState})});token=result.token;sessionStorage.setItem("oc_admin_token",token);updateAdminUI();toast("관리자 로그인에 성공했습니다.");}catch(e){toast(e.message)}}
+async function loadPublic(){try{const data=await api("/api/characters");state={pripara:data.characters.pripara||[],himipri:data.characters.himipri||[],onepri:data.characters.onepri||[]}}catch(e){toast("캐릭터 목록을 불러오지 못했습니다: "+e.message)}render()}
+async function logout(){try{await api("/auth/logout",{method:"POST"})}catch{}token="";sessionStorage.removeItem("oc_admin_token");updateAdminUI();toast("로그아웃했습니다.")}
+document.querySelectorAll("[data-category]").forEach(b=>b.onclick=()=>setCategory(b.dataset.category));document.querySelectorAll("[data-home-category]").forEach(b=>b.onclick=()=>setCategory(b.dataset.homeCategory));
+$("#mainNav").onclick=()=>{activeCategory=null;render()};$("#sortSelect").onchange=e=>{sortMode=e.target.value;render()};$("#loginButton").onclick=login;$("#logoutButton").onclick=logout;$("#addCharacter").onclick=()=>openEditor();$("#saveCharacter").onclick=saveCharacter;
+$("#closeProfile").onclick=()=>modal("profileBackdrop",false);$("#profileEdit").onclick=()=>{modal("profileBackdrop",false);openEditor(currentId)};$("#profileDelete").onclick=()=>modal("confirmBackdrop",true);
+$("#closeEdit").onclick=$("#cancelEdit").onclick=()=>modal("editBackdrop",false);$("#closeConfirm").onclick=$("#cancelDelete").onclick=()=>modal("confirmBackdrop",false);$("#confirmDelete").onclick=deleteCharacter;
+updateAdminUI();handleAuthReturn().finally(loadPublic);
+})();
 </script>
 </body>
 </html>
