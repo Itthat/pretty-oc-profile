@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캐릭터 프로필</title>
+<style>
+:root {
+  --bg: #f7fbf9;
+  --surface: #ffffff;
+  --text: #263b34;
+  --muted: #82928b;
+  --line: #e4eee9;
+  --mint: #dff3e9;
+  --green: #6fae91;
+  --green-dark: #477e64;
+  --shadow: 0 14px 40px rgba(45, 85, 67, .12);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+.page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 54px 0 80px; }
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.character-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgba(45, 85, 67, .045);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.character-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.character-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: #edf5f0;
+}
+.card-name { display: block; padding: 13px 14px 15px; font-size: 15px; font-weight: 650; }
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 90px 20px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed #cbded3;
+  border-radius: 18px;
+  background: rgba(255,255,255,.65);
+}
+.backdrop {
+  position: fixed; inset: 0; z-index: 10;
+  display: none; align-items: center; justify-content: center;
+  padding: 28px; background: rgba(23, 37, 31, .55);
+}
+.backdrop.open { display: flex; }
+.profile-window {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: min(900px, 92vh);
+  overflow: auto;
+  padding: 30px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 24px 80px rgba(0,0,0,.2);
+}
+.close-button {
+  position: sticky; top: 0; float: right; z-index: 2;
+  width: 38px; height: 38px; margin: -12px -12px 0 12px;
+  border: 0; border-radius: 50%; background: #edf5f0; color: var(--green-dark);
+  font-size: 22px;
+}
+.profile-top { display: grid; grid-template-columns: minmax(190px, 280px) 1fr; gap: 30px; clear: both; }
+.main-image {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: contain;
+  border-radius: 15px; background: #edf5f0;
+}
+.profile-heading { margin: 4px 0 20px; font-size: clamp(24px, 4vw, 34px); }
+.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.info-item { padding: 12px 14px; border-radius: 11px; background: #f5faf7; min-width: 0; }
+.info-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 12px; }
+.info-value { overflow-wrap: anywhere; font-size: 14px; white-space: pre-wrap; }
+.profile-section { margin-top: 30px; padding-top: 23px; border-top: 1px solid var(--line); }
+.profile-section h3 { margin: 0 0 14px; font-size: 17px; }
+.section-text { margin: 0; color: #52645b; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.parts-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.part-image { width: 104px; aspect-ratio: 1; object-fit: contain; border-radius: 10px; background: #f1f6f3; border: 1px solid var(--line); }
+.keyword-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.keyword { padding: 7px 12px; border-radius: 999px; background: var(--mint); color: var(--green-dark); font-size: 13px; }
+@media (max-width: 700px) {
+  .page { width: min(100% - 24px, 560px); padding-top: 24px; }
+  .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+  .card-name { padding: 11px 12px 13px; font-size: 14px; }
+  .backdrop { padding: 10px; }
+  .profile-window { max-height: 95vh; padding: 19px; border-radius: 17px; }
+  .profile-top { grid-template-columns: 1fr; gap: 20px; }
+  .main-image { width: min(100%, 250px); margin: 0 auto; }
+  .info-grid { gap: 8px; }
+  .info-item { padding: 10px; }
+  .part-image { width: 76px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="character-grid" id="characterGrid" aria-label="캐릭터 목록">
+    <div class="empty-state">등록된 캐릭터가 없습니다.</div>
+  </section>
+</main>
+
+<div class="backdrop" id="profileBackdrop" aria-hidden="true">
+  <article class="profile-window" role="dialog" aria-modal="true" aria-label="캐릭터 프로필">
+    <button class="close-button" id="closeProfile" type="button" aria-label="닫기">×</button>
+    <div id="profileContent"></div>
+  </article>
+</div>
+
+<script>
+/*
+  현재 파일은 화면 구조를 확인하기 위한 첫 번째 시안입니다.
+  캐릭터 등록/수정과 클라우드 저장, 관리자 로그인은 다음 단계에서 연결합니다.
+*/
+const characters = [];
+
+const grid = document.getElementById("characterGrid");
+const backdrop = document.getElementById("profileBackdrop");
+const profileContent = document.getElementById("profileContent");
+
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function renderCharacters() {
+  if (!characters.length) {
+    grid.innerHTML = '<div class="empty-state">등록된 캐릭터가 없습니다.</div>';
+    return;
+  }
+  grid.innerHTML = characters.map((character, index) => `
+    <button class="character-card" type="button" data-index="${index}">
+      <img src="${character.image}" alt="">
+      <span class="card-name">${escapeHTML(character.name)}</span>
+    </button>
+  `).join("");
+}
+
+function infoItem(label, value) {
+  if (!value) return "";
+  return `<div class="info-item"><span class="info-label">${label}</span><div class="info-value">${escapeHTML(value)}</div></div>`;
+}
+
+function section(title, content) {
+  if (!content) return "";
+  return `<section class="profile-section"><h3>${title}</h3>${content}</section>`;
+}
+
+function openProfile(character) {
+  const info = character.info || {};
+  const infoHTML = [
+    infoItem("이름", info.name),
+    infoItem("영문 표기", info.englishName),
+    infoItem("한자 표기", info.kanjiName),
+    infoItem("활동명", info.stageName),
+    infoItem("생일", info.birthday),
+    infoItem("성별", info.gender),
+    infoItem("나이", info.age),
+    infoItem("학교", info.school),
+    infoItem("학과 및 학년반", info.classroom),
+    infoItem("키", info.height),
+    infoItem("소속", info.affiliation)
+  ].join("");
+
+  const parts = (character.parts || []).map(src =>
+    `<img class="part-image" src="${src}" alt="게임 파츠">`
+  ).join("");
+
+  const keywords = (character.personality || []).filter(Boolean).map(word =>
+    `<span class="keyword">${escapeHTML(word)}</span>`
+  ).join("");
+
+  profileContent.innerHTML = `
+    <div class="profile-top">
+      <img class="main-image" src="${character.image}" alt="${escapeHTML(character.name)} 대표 이미지">
+      <div>
+        <h2 class="profile-heading">${escapeHTML(character.name)}</h2>
+        <div class="info-grid">${infoHTML}</div>
+      </div>
+    </div>
+    ${section("외형", `<div class="parts-row">${parts}</div><p class="section-text" style="margin-top:14px">${escapeHTML(character.appearance || "")}</p>`)}
+    ${section("성격", `<div class="keyword-list">${keywords}</div>`)}
+    ${section("장점", `<p class="section-text">${escapeHTML(character.strengths || "")}</p>`)}
+    ${section("단점", `<p class="section-text">${escapeHTML(character.weaknesses || "")}</p>`)}
+    ${section("좋아하는 것", `<p class="section-text">${escapeHTML(character.likes || "")}</p>`)}
+    ${section("싫어하는 것", `<p class="section-text">${escapeHTML(character.dislikes || "")}</p>`)}
+    ${section("취미", `<p class="section-text">${escapeHTML(character.hobbies || "")}</p>`)}
+    ${section("특기", `<p class="section-text">${escapeHTML(character.skills || "")}</p>`)}
+    ${section("가족관계", `<p class="section-text">${escapeHTML(character.family || "")}</p>`)}
+    ${section("배경서사", `<p class="section-text">${escapeHTML(character.backstory || "")}</p>`)}
+    ${section("기타 설정", `<p class="section-text">${escapeHTML(character.settings || "")}</p>`)}
+    ${section("관계", `<div class="section-text">${(character.relationships || []).map(r => `<p>${escapeHTML(r.name)} — ${escapeHTML(r.description)}</p>`).join("")}</div>`)}
+    ${section("여담", `<p class="section-text">${escapeHTML(character.tmi || "")}</p>`)}
+  `;
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeProfile() {
+  backdrop.classList.remove("open");
+  backdrop.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+grid.addEventListener("click", event => {
+  const card = event.target.closest("[data-index]");
+  if (card) openProfile(characters[Number(card.dataset.index)]);
+});
+document.getElementById("closeProfile").addEventListener("click", closeProfile);
+backdrop.addEventListener("click", event => {
+  if (event.target === backdrop) closeProfile();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && backdrop.classList.contains("open")) closeProfile();
+});
+
+renderCharacters();
+</script>
+</body>
+</html>
