@@ -21,6 +21,7 @@
 .home-intro{color:#758078;font-size:14px;line-height:1.8;margin:0 0 25px}
 .home-banner{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9;margin:0 auto;overflow:hidden}
 .home-banner img{display:block;width:100%;height:100%;object-fit:cover}
+.home-banner img[hidden]{display:none}
 .home-upload{position:absolute;inset:0;display:block;cursor:pointer}
 .home-upload[hidden]{display:none}
 .home-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -117,7 +118,7 @@ const fields=[
  ['likes','좋아하는 것'],['dislikes','싫어하는 것'],['hobbies','취미'],['skills','특기'],['family','가족관계'],
  ['backstory','배경서사'],['otherSettings','부가 설정'],['tmi','여담']
 ];
-let state={pripara:[],himipri:[],onepri:[]},activeCategory='pripara',currentId=null,editId=null,sessionToken=sessionStorage.getItem('pretty_oc_session')||'',sortMode='manual';
+let state={pripara:[],himipri:[],onepri:[]},activeCategory=null,currentId=null,editId=null,sessionToken=...,sortMode='manual';
 let selectedImage=null,selectedImageUrl=null,existingImagePath=null;
 const imageCache=new Map();
 const uid=()=>'c'+crypto.randomUUID();
