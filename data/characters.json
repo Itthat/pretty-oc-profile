@@ -28,7 +28,13 @@
       "family": "ㄴ",
       "backstory": "ㄹ",
       "otherSettings": "ㄴ",
-      "tmi": "ㄹ"
+      "tmi": "ㄹ",
+      "partsImages": [
+        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-ea4ae7d4-a01f-4f7d-aa39-7d6b4fb0825c.jpg",
+        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-9c230914-6c01-41b0-900a-c6d16e391249.jpg",
+        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-d4fd739d-fd6a-4b82-ab1c-3d20555fa785.jpg"
+      ],
+      "partsCount": 3
     }
   ]
 }
