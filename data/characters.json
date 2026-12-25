@@ -1,6 +1,40 @@
 {
   "pripara": [],
-  "himipri": [],
+  "himipri": [
+    {
+      "id": "cbfe4b651-f875-4845-8de4-19cd5c115aa1",
+      "image": "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1.jpg",
+      "activityName": "코하네",
+      "nameKo": "나츠메 코하네",
+      "nameKanji": "夏目 小羽",
+      "nameEnglish": "Natsume Kohane",
+      "gender": "여성",
+      "birthday": "6월 28일",
+      "height": "152cm",
+      "age": "12세",
+      "school": "하즈에 학원 초등부",
+      "department": "5학년 B반",
+      "appearance": "",
+      "personality": "",
+      "strengths": "",
+      "weaknesses": "",
+      "likes": "",
+      "dislikes": "",
+      "hobbies": "",
+      "skills": "",
+      "tmi": "",
+      "partsImages": [
+        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-1500c6f1-9ede-48cd-b6ae-bb5136ca59fe.png",
+        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-9c7b8236-b656-4369-bbfc-56a197fb4260.png",
+        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-f7d85132-21bc-4b49-96ff-070fcd391c8f.png",
+        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-c7762355-fcc8-447e-b04e-ef8df56cd419.png",
+        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-33515fdd-0f81-46c1-8573-44f6bf23ae3f.png",
+        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-6a145e2d-244e-4013-89ce-7feafb1d42ae.png",
+        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-c482029b-0569-468f-886f-3dae58aabd94.png"
+      ],
+      "partsCount": 7
+    }
+  ],
   "onepri": [
     {
       "id": "c61160c58-69c8-4859-a582-fb864efdb8d7",
