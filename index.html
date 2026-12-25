@@ -40,12 +40,6 @@
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}.modal-head h2{font-size:20px;margin:0}
 .icon-btn{width:35px;height:35px;border:0;background:#f1f3f2;border-radius:50%;font-size:21px;color:#606a64}
 
-@media(max-width:640px){
-  #profileBackdrop .modal-head .icon-btn{
-    transform:translateY(15px);
-  }
-}
-
 .profile-layout,.editor-top{display:grid;grid-template-columns:minmax(190px,34%) minmax(0,1fr);gap:24px;align-items:stretch}
 .profile-image,.image-upload{width:100%;aspect-ratio:4/5;margin:0;border-radius:4px;background:#f1f8f2;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#94a99a}
 .profile-image img,.image-upload img{width:100%;height:100%;object-fit:cover}
@@ -102,6 +96,26 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
 @media(min-width:641px){
   .home-banner{
     max-width:605px !important;
+  }
+}
+
+/* 모바일 프로필 창: 브라우저의 실제 표시 영역에 맞춤 */
+@media(max-width:640px){
+  #profileBackdrop{
+    top:var(--profile-vv-top, 0px);
+    bottom:auto;
+    height:var(--profile-vv-height, 100dvh);
+    min-height:0;
+    align-items:flex-start;
+    justify-content:center;
+    overflow-y:auto;
+    padding:12px 18px;
+  }
+
+  #profileBackdrop .modal{
+    max-height:calc(var(--profile-vv-height, 100dvh) - 24px);
+    margin:0 auto;
+    flex-shrink:0;
   }
 }
 </style>
@@ -210,7 +224,55 @@ const imageCache=new Map();
 const uid=()=>'c'+crypto.randomUUID();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
-function open(id){$('#'+id).classList.add('open')}function close(id){$('#'+id).classList.remove('open')}
+
+/* 모바일 프로필 창의 실제 표시 영역 계산 */
+function syncProfileViewport(){
+  if(window.innerWidth>640)return;
+
+  const backdrop=$('#profileBackdrop');
+  if(!backdrop)return;
+
+  const viewport=window.visualViewport;
+
+  if(viewport){
+    backdrop.style.setProperty('--profile-vv-top',viewport.offsetTop+'px');
+    backdrop.style.setProperty('--profile-vv-height',viewport.height+'px');
+  }else{
+    backdrop.style.setProperty('--profile-vv-top','0px');
+    backdrop.style.setProperty('--profile-vv-height',window.innerHeight+'px');
+  }
+}
+
+function open(id){
+  if(id==='profileBackdrop'){
+    syncProfileViewport();
+  }
+  $('#'+id).classList.add('open');
+}
+
+function close(id){
+  $('#'+id).classList.remove('open');
+}
+
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',()=>{
+    if($('#profileBackdrop').classList.contains('open')){
+      syncProfileViewport();
+    }
+  });
+  window.visualViewport.addEventListener('scroll',()=>{
+    if($('#profileBackdrop').classList.contains('open')){
+      syncProfileViewport();
+    }
+  });
+}
+
+window.addEventListener('resize',()=>{
+  if($('#profileBackdrop').classList.contains('open')){
+    syncProfileViewport();
+  }
+});
+
 function headers(){return {'Content-Type':'application/json',...(sessionToken?{Authorization:'Bearer '+sessionToken}:{})}}
 async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{...headers(),...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||`서버 오류 (${r.status})`);return data}
 function rawImage(path){return `https://raw.githubusercontent.com/Itthat/pretty-oc-profile/main/${path}`}
