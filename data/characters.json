@@ -53,7 +53,7 @@
       "height": "cm",
       "age": "12세",
       "school": "하나비라 학원 초등부",
-      "department": "",
+      "department": "5학년 C반",
       "appearance": "",
       "personality": "",
       "strengths": "",
@@ -64,13 +64,13 @@
       "skills": "",
       "tmi": "",
       "partsImages": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-b78081fe-46f4-4649-8498-84c9e54e2d74.png",
+        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-418b3153-41f0-49d8-a93f-0a98fa7bf21c.png",
+        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-28424ed4-e718-48c4-94d5-c326a111b7b7.png",
+        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-53eaac45-87f5-415b-898c-01d4217f4460.png",
+        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-900e8b8f-9379-462c-88e3-40c0298fb2dc.png",
+        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-0e3dcaf8-db0c-4b95-bb87-da93742f7f34.png",
+        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-84600a73-5854-4e24-a3f3-42756ed5418c.png"
       ],
       "partsCount": 7
     }
