@@ -40,6 +40,39 @@
         "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-caab0337-45c1-478b-97e2-a90636927a33.png"
       ],
       "partsCount": 8
+    },
+    {
+      "id": "c27090133-d9d2-43f1-92e5-ecd65fb6906f",
+      "image": "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f.jpg",
+      "activityName": "리마",
+      "nameKo": "아마노가와 리마",
+      "nameKanji": "天ノ川 りま",
+      "nameEnglish": "Amanogawa Rima",
+      "gender": "여성",
+      "birthday": "6월 3일",
+      "height": "cm",
+      "age": "12세",
+      "school": "하나비라 학원 초등부",
+      "department": "",
+      "appearance": "",
+      "personality": "",
+      "strengths": "",
+      "weaknesses": "",
+      "likes": "",
+      "dislikes": "",
+      "hobbies": "",
+      "skills": "",
+      "tmi": "",
+      "partsImages": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "partsCount": 7
     }
   ]
 }
