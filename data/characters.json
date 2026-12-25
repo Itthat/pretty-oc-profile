@@ -106,6 +106,39 @@
         "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-ef50a8df-668d-4066-89cc-edf2202afd8a.png"
       ],
       "partsCount": 7
+    },
+    {
+      "id": "cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec",
+      "image": "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec.jpg",
+      "activityName": "하아토",
+      "nameKo": "키다 신",
+      "nameKanji": "黄田 心",
+      "nameEnglish": "Kida Shin",
+      "gender": "여성",
+      "birthday": "7월 30일",
+      "height": "167cm",
+      "age": "16세",
+      "school": "하나비라 학원 중등부",
+      "department": "3학년 C반",
+      "appearance": "분홍색 단발, 올라간 눈매의 붉은 눈. 활짝 웃는 얼굴.",
+      "personality": "즐거움에 즐거움을 더한 아이프리\n\n명랑하고 쾌활한 분위기 메이커. 학교에서도 집에서도 밝은 분위기를 만들어내며, 주변 사람들에 대한 애정과 사랑도 넘치는 아이. 학교에서는 좋은 선배로, 집에서는 좋은 딸이자 언니로 살아가고 있다.\n\n눈치가 없으며 슬픈 일이 생기거나 안좋은 상황에서도 늘 웃음을 짓고 있다. 남들도 당연히 자신과 같은 감정일 것이라고 생각하며 분위기가 싸해지는 것도 잘 느끼지 못할 정도로 둔한 편.\n\n아이프리가 된 계기는 자신이 얼마나 이상한지 알고 싶어서.",
+      "strengths": "분위기를 화기애애하게 만든다.",
+      "weaknesses": "눈치가 없다.",
+      "likes": "복숭아 타르트",
+      "dislikes": "딸기 타르트",
+      "hobbies": "베이킹",
+      "skills": "",
+      "tmi": "1인칭은 '私'이다.",
+      "partsImages": [
+        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-8ae8404b-4672-426d-9303-5532f5181c6a.png",
+        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-e4d97bf6-d567-47df-81e4-7fad70228b7a.png",
+        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-31d6704e-305a-445a-ba5d-e2ef0d3805e4.png",
+        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-11ffb366-918a-4b43-b6b9-cd53f57f0ff4.png",
+        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-5491ad54-853f-41c8-a2c8-032022611831.png",
+        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-fdd3fa08-be03-4475-bed7-e6d67df3b88a.png",
+        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-92550afd-74eb-487c-9e3b-cb66547b651c.png"
+      ],
+      "partsCount": 7
     }
   ]
 }
