@@ -73,6 +73,39 @@
         "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-84600a73-5854-4e24-a3f3-42756ed5418c.png"
       ],
       "partsCount": 7
+    },
+    {
+      "id": "c332613df-5b90-4a2b-b272-5ba17781391f",
+      "image": "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f.jpg",
+      "activityName": "나노",
+      "nameKo": "메무로 나노",
+      "nameKanji": "芽室 なの",
+      "nameEnglish": "Memuro Nano",
+      "gender": "여성",
+      "birthday": "6/15",
+      "height": "162cm",
+      "age": "14세",
+      "school": "하나비라 학원 중등부",
+      "department": "1학년 A반",
+      "appearance": "진갈색 양갈래 머리, 고양이같은 옥색 눈. 옅은 미소.",
+      "personality": "사랑받지 않고도 사랑할 줄 아는 아이프리\n\n세 자매 중 둘째로, 뭐든 혼자 할 줄 알지만 '잘' 하지는 못한다. 무언가를 하면 나쁜 일에 엮여 오히려 손해를 보거나 다른 사람들에게 밉보이는 타입이라 행동 하나하나가 조심스럽다.\n\n자존감이 낮고 남의 눈치를 보며 행동한다. 모든 행동에는 미움받고 싶지 않다는 생각이 뒤에 깔려 있으며, 밖에서는 싹싹하고 밝아 사교성이 좋아 보이지만 속으로는 항상 온갖 부정적인 생각에 잡혀 있다.\n\n아이프리가 된 계기는 사랑받는다는 감정을 느끼고 싶어서.",
+      "strengths": "대화를 잘 한다.",
+      "weaknesses": "눈치를 많이 본다.",
+      "likes": "가족과 대화하는 것",
+      "dislikes": "혼자가 되는 것",
+      "hobbies": "수공예 전반",
+      "skills": "바느질",
+      "tmi": "1인칭은 '私'이다.",
+      "partsImages": [
+        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-59f8a288-caf6-4daa-8213-df35f90a8287.png",
+        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-913fff9e-c4eb-4159-966c-0c9ab57adec9.png",
+        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-1d090b2e-bec6-441e-a75f-2da48cd85605.png",
+        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-4aecc57a-4891-4ea4-9237-53aaf9fd6ca5.png",
+        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-8fd252ea-2ed3-40f9-b8d6-6d8b6c417cc7.png",
+        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-5fc7adda-4d83-4412-b2d3-e3ad3b0a2c93.png",
+        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-ef50a8df-668d-4066-89cc-edf2202afd8a.png"
+      ],
+      "partsCount": 7
     }
   ]
 }
