@@ -1,5 +1,39 @@
 {
-  "pripara": [],
+  "pripara": [
+    {
+      "id": "c77bb2909-45d3-4b95-b670-1e9cb56f1717",
+      "image": "images/pripara/c77bb2909-45d3-4b95-b670-1e9cb56f1717.jpg",
+      "activityName": "코하네",
+      "nameKo": "",
+      "nameKanji": "",
+      "nameEnglish": "",
+      "gender": "",
+      "birthday": "",
+      "height": "",
+      "age": "",
+      "school": "",
+      "department": "",
+      "appearance": "",
+      "personality": "",
+      "strengths": "",
+      "weaknesses": "",
+      "likes": "",
+      "dislikes": "",
+      "hobbies": "",
+      "skills": "",
+      "tmi": "",
+      "partsImages": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "partsCount": 7
+    }
+  ],
   "himipri": [
     {
       "id": "cbfe4b651-f875-4845-8de4-19cd5c115aa1",
