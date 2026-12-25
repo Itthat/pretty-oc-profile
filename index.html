@@ -47,6 +47,7 @@
 .name-subfield{width:100%;min-height:42px;border:0;border-radius:0;padding:9px 0;font-size:14px;color:#34483e;overflow-wrap:anywhere;text-align:right}
 .name-subfield.blank{background:transparent;color:transparent}
 .name-subfield-input{width:100%;min-height:42px;border:0;border-radius:0;border-bottom:1px solid #eaf3eb;padding:9px 0;background:transparent;outline:none;text-align:right;color:#34483e}
+.profile-identity{padding-right:46px;gap:9px;min-width:0}.profile-identity .name-subfields{gap:2px}.profile-identity .name-subfield{min-height:29px;padding:3px 0;line-height:1.35}.profile-identity .profile-activity-name{max-width:100%;overflow-wrap:anywhere}.profile-identity .info-grid{min-width:0}
 .info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:auto}
 .info-grid.school-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
 .info-item{min-width:0}.info-label{font-size:12px;font-weight:600;margin:0 0 5px 2px}.info-value{min-height:39px;border:0;border-radius:0;padding:8px 2px;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -54,7 +55,7 @@
 .editor-basic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:auto}
 .editor-school{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .parts-section{margin:22px 0 20px}.section-label{font-size:14px;font-weight:600;margin:0 0 8px 2px}
-.parts-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:start;gap:8px;width:100%}
+.parts-grid{display:grid;grid-template-columns:repeat(var(--parts-count,7),minmax(0,88px));align-items:start;justify-content:center;gap:8px;width:fit-content;max-width:100%;margin-inline:auto}
 .part-slot{width:100%;aspect-ratio:1/1;height:auto;min-width:0;border:0;border-radius:0;background:transparent;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .part-slot img{width:100%;height:100%;object-fit:contain;display:block}
 .part-upload{cursor:pointer}.part-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -75,7 +76,7 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
 .helper{font-size:12px;color:#829889;line-height:1.6}.status{font-size:13px;color:#789080;line-height:1.6}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#34483e;color:#fff;padding:11px 17px;border-radius:5px;font-size:13px;z-index:60;display:none;max-width:calc(100vw - 30px);text-align:center}.toast.show{display:block}
 .crop-modal{width:min(560px,100%)}.crop-viewport{width:min(320px,100%);aspect-ratio:4/5;margin:12px auto 18px;background:repeating-conic-gradient(#f0f2f0 0% 25%,#fff 0% 50%) 50%/20px 20px;position:relative;overflow:hidden;touch-action:none;cursor:grab}.crop-viewport:active{cursor:grabbing}.crop-viewport img{position:absolute;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;pointer-events:none}.crop-controls{display:grid;gap:12px}.crop-controls label{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:12px;font-size:13px}.crop-controls input{width:100%;accent-color:#63b982}
 @media(max-width:900px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sidebar{width:185px;flex-basis:185px}.main{padding:28px 22px}}
-@media(max-width:640px){.app{display:block}.sidebar{position:sticky;top:0;z-index:10;width:100%;height:auto;flex-direction:row;align-items:center;padding:8px 10px;overflow-x:auto}.brand{display:none}.nav-btn{white-space:nowrap;padding:10px 11px;font-size:13px}.main{padding:24px 15px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.home-categories{gap:8px}.home-category-name{font-size:13px}.profile-fields,.form-grid{gap:11px}.modal{padding:17px}.profile-layout,.editor-top{grid-template-columns:minmax(112px,34%) minmax(0,1fr);gap:13px}.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-basic{grid-template-columns:repeat(2,minmax(0,1fr))}.parts-grid{gap:8px;grid-template-columns:repeat(9,minmax(0,1fr))}.part-slot{width:100%;height:auto;aspect-ratio:1/1}.part-remove{width:17px;height:17px;font-size:13px;line-height:15px}.profile-activity-name{font-size:24px}.activity-input{font-size:23px}.name-subfield,.name-subfield-input{min-height:36px;padding:7px 0}.topline{align-items:flex-start}.page-title{font-size:22px}}
+@media(max-width:640px){.app{display:block}.sidebar{position:sticky;top:0;z-index:10;width:100%;height:auto;flex-direction:row;align-items:center;padding:8px 10px;overflow-x:auto}.brand{display:none}.nav-btn{white-space:nowrap;padding:10px 11px;font-size:13px}.main{padding:24px 15px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.home-categories{gap:8px}.home-category-name{font-size:13px}.profile-fields,.form-grid{gap:11px}.modal{padding:17px}.profile-layout,.editor-top{grid-template-columns:minmax(112px,34%) minmax(0,1fr);gap:13px}.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-basic{grid-template-columns:repeat(2,minmax(0,1fr))}.parts-grid{gap:8px;grid-template-columns:repeat(var(--parts-count,7),minmax(0,1fr));width:100%;max-width:100%}.part-slot{width:100%;height:auto;aspect-ratio:1/1}.part-remove{width:17px;height:17px;font-size:13px;line-height:15px}.profile-identity{padding-right:30px;gap:7px}.profile-identity .name-subfields{gap:1px}.profile-identity .name-subfield{min-height:27px;padding:2px 0}.profile-activity-name{font-size:24px}.activity-input{font-size:23px}.name-subfield,.name-subfield-input{min-height:36px;padding:7px 0}.topline{align-items:flex-start}.page-title{font-size:22px}}
 </style>
 </head>
 <body>
@@ -169,7 +170,7 @@ const API='https://pretty-oc-profile-api.iternalize.workers.dev';
 const PAGE='https://itthat.github.io/pretty-oc-profile/';
 const categoryNames={pripara:'아티초크',himipri:'하즈에',onepri:'하나비라'};
 const basicFields=[['gender','성별'],['birthday','생일'],['height','키'],['age','나이']];
-const schoolFields=[['school','학교'],['department','학년반']];
+const schoolFields=[['school','학교'],['department','학년·반']];
 const fields=[
  ['appearance','외형'],['personality','성격'],['strengths','장점'],['weaknesses','단점'],
  ['likes','좋아하는 것'],['dislikes','싫어하는 것'],['hobbies','취미'],['skills','특기'],
