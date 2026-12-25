@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
@@ -5,12 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>캐릭터 프로필</title>
 <style>
-/* PC 메인 이미지 크기 조정 */
-@media(min-width:641px){
-  .home-banner{
-    max-width:605px;
-  }
-}
 @font-face{font-family:'ChosunGu';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGu.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 :root{font-family:'ChosunGu',sans-serif;color:#34483e;background:#fbfefb;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -82,6 +77,7 @@
 textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:21px;padding-top:16px;border-top:1px solid #eaf3eb}
 .helper{font-size:12px;color:#829889;line-height:1.6}.status{font-size:13px;color:#789080;line-height:1.6}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#34483e;color:#fff;padding:11px 17px;border-radius:5px;font-size:13px;z-index:60;display:none;max-width:calc(100vw - 30px);text-align:center}.toast.show{display:block}
 .crop-modal{width:min(560px,100%)}.crop-viewport{width:min(320px,100%);aspect-ratio:4/5;margin:12px auto 18px;background:repeating-conic-gradient(#f0f2f0 0% 25%,#fff 0% 50%) 50%/20px 20px;position:relative;overflow:hidden;touch-action:none;cursor:grab}.crop-viewport:active{cursor:grabbing}.crop-viewport img{position:absolute;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;pointer-events:none}.crop-controls{display:grid;gap:12px}.crop-controls label{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:12px;font-size:13px}.crop-controls input{width:100%;accent-color:#63b982}
+
 @media(max-width:900px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sidebar{width:185px;flex-basis:185px}.main{padding:28px 22px}}
 @media(max-width:640px){#profileBackdrop .modal{padding-left:17px;padding-right:8px}.profile-layout{grid-template-columns:minmax(0,1fr);gap:14px}.profile-identity{width:100%;padding-right:0;gap:7px}#profileBasics{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.parts-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px;width:100%;max-width:100%}.parts-grid .part-slot{flex:0 0 calc((100% - 24px)/4);width:calc((100% - 24px)/4);max-width:88px}.app{display:block}.sidebar{position:sticky;top:0;z-index:10;width:100%;height:auto;flex-direction:row;align-items:center;padding:8px 10px;overflow-x:auto}.brand{display:none}.nav-btn{white-space:nowrap;padding:10px 11px;font-size:13px}.main{padding:24px 15px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.home-categories{gap:8px}.home-category-name{font-size:13px}.profile-fields,.form-grid{gap:11px}.modal{padding:17px}.profile-layout,.editor-top{grid-template-columns:minmax(112px,34%) minmax(0,1fr);gap:13px}.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-basic{grid-template-columns:repeat(2,minmax(0,1fr))}.parts-grid{gap:8px;grid-template-columns:repeat(var(--parts-count,7),minmax(0,1fr));width:100%;max-width:100%}.part-slot{width:100%;height:auto;aspect-ratio:1/1}.part-remove{width:17px;height:17px;font-size:13px;line-height:15px}.profile-identity{padding-right:82px;gap:7px}.profile-identity .name-subfields{gap:1px}.profile-identity .name-subfield{min-height:27px;padding:2px 0}.profile-activity-name{font-size:24px}.activity-input{font-size:23px}.name-subfield,.name-subfield-input{min-height:36px;padding:7px 0}.topline{align-items:flex-start}.page-title{font-size:22px}
 /* 모바일 프로필 전용 레이아웃 최종 덮어쓰기 */
@@ -94,6 +90,13 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
 #profileBackdrop #profileSchool{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #profileBackdrop .parts-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px;width:100%;max-width:100%}
 #profileBackdrop .parts-grid .part-slot{flex:0 0 calc((100% - 24px)/4);width:calc((100% - 24px)/4);max-width:88px;aspect-ratio:1/1}
+}
+
+/* PC 메인 이미지 크기: 기존 크기의 55% */
+@media(min-width:641px){
+  .home-banner{
+    max-width:605px !important;
+  }
 }
 </style>
 </head>
@@ -109,7 +112,6 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
   <main class="main">
     <div class="main-toolbar"><button class="login-link" id="loginButton">로그인</button></div>
     <section id="homeView">
-     
 <div class="home-banner">
   <img id="homeBannerImage" alt="메인 이미지" hidden>
   <label class="home-upload" data-home-upload="banner" hidden>
