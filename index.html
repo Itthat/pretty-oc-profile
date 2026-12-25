@@ -173,8 +173,8 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
   <div class="editor-top">
     <div><div class="image-upload" id="imageUpload"><div class="upload-label"><span style="font-size:26px">＋</span><span>대표 이미지 선택</span></div><input type="file" id="imageInput" accept="image/*" aria-label="대표 이미지 선택"></div><p class="helper">대표 이미지는 한 장만 등록할 수 있습니다.</p></div>
     <div class="editor-identity">
-      <input class="activity-input" id="f_activityName" type="text" aria-label="이름">
-      <div class="name-subfields"><input class="name-subfield-input" id="f_nameKo" type="text" aria-label="한글 이름 표기"><input class="name-subfield-input" id="f_nameKanji" type="text" aria-label="한자 이름"><input class="name-subfield-input" id="f_nameEnglish" type="text" aria-label="영문 이름"></div>
+<input class="activity-input" id="f_activityName" type="text" autocomplete="off" aria-label="이름">
+<div class="name-subfields"><input class="name-subfield-input" id="f_nameKo" type="text" autocomplete="off" aria-label="한글 이름 표기"><input class="name-subfield-input" id="f_nameKanji" type="text" autocomplete="off" aria-label="한자 이름"><input class="name-subfield-input" id="f_nameEnglish" type="text" autocomplete="off" aria-label="영문 이름"></div>
       <div class="editor-basic" id="editorBasics"></div>
       <div class="editor-school" id="editorSchool"></div>
     </div>
@@ -335,7 +335,29 @@ function showProfile(id){
  const school=$('#profileSchool');school.innerHTML='';schoolFields.forEach(([key,label])=>addInfoItem(school,key,label,c[key]));
  const parts=$('#profileParts');parts.innerHTML='';const arr=Array.isArray(c.partsImages)?c.partsImages:[];const count=Math.max(3,Math.min(9,Number(c.partsCount)||arr.length||7));parts.style.setProperty('--parts-count',count);for(let i=0;i<count;i++){const slot=document.createElement('div');slot.className='part-slot';if(arr[i]){const im=document.createElement('img');im.src=rawImage(arr[i]);im.alt='';slot.append(im)}parts.append(slot)}
  const root=$('#profileFields');root.innerHTML='';fields.forEach(([key,label])=>{const d=document.createElement('div');d.className='field'+(['appearance','personality','tmi'].includes(key)?' full':'');const l=document.createElement('span');l.className='field-label';l.textContent=label;const v=document.createElement('div');v.className='field-value'+(!c[key]?' blank':'');v.textContent=c[key]||'';d.append(l,v);root.append(d)});open('profileBackdrop')}
-function makeField(key,label,value){const d=document.createElement('div');const full=['appearance','personality','tmi'].includes(key);d.className='field'+(full?' full':'');const l=document.createElement('label');l.className='field-label';l.textContent=label;l.htmlFor='f_'+key;let el;if(fields.some(([fieldKey])=>fieldKey===key)){el=document.createElement('textarea');el.rows=3}else{el=document.createElement('input');el.type='text'}el.className='input';el.id='f_'+key;el.value=value||'';d.append(l,el);return d}
+function makeField(key,label,value){
+  const d=document.createElement('div');
+  const full=['appearance','personality','tmi'].includes(key);
+  d.className='field'+(full?' full':'');
+  const l=document.createElement('label');
+  l.className='field-label';
+  l.textContent=label;
+  l.htmlFor='f_'+key;
+  let el;
+  if(fields.some(([fieldKey])=>fieldKey===key)){
+    el=document.createElement('textarea');
+    el.rows=3;
+  }else{
+    el=document.createElement('input');
+    el.type='text';
+  }
+  el.className='input';
+  el.id='f_'+key;
+  el.value=value||'';
+  el.setAttribute('autocomplete','off');
+  d.append(l,el);
+  return d;
+}
 function resetImagePreview(){if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=null;selectedImage=null;renderImageUpload()}
 function renderImageUpload(){const box=$('#imageUpload');box.innerHTML='';const src=selectedImageUrl||(existingImagePath?rawImage(existingImagePath):null);if(src){const im=document.createElement('img');im.src=src;im.alt='대표 이미지 미리보기';box.append(im);const rm=document.createElement('button');rm.type='button';rm.className='image-remove';rm.textContent='×';rm.onclick=e=>{e.preventDefault();e.stopPropagation();resetImagePreview();existingImagePath=null};box.append(rm)}else{const lab=document.createElement('div');lab.className='upload-label';lab.innerHTML='<span style="font-size:26px">＋</span><span>대표 이미지 선택</span>';box.append(lab)}const input=document.createElement('input');input.type='file';input.accept='image/*';input.setAttribute('aria-label','대표 이미지 선택');input.onchange=()=>{const f=input.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){toast('이미지 파일을 선택해 주세요.');return}if(f.size>15*1024*1024){toast('이미지는 15MB 이하로 선택해 주세요.');return}openCropEditor(f)};box.append(input)}
 function cropLayout(){if(!cropBitmap)return;const vp=$('#cropViewport'),im=$('#cropImage');const w=vp.clientWidth,h=vp.clientHeight;const base=Math.max(w/cropBitmap.width,h/cropBitmap.height);const scale=base*cropScale,rw=cropBitmap.width*scale,rh=cropBitmap.height*scale;const left=(w-rw)/2+(w-rw)*cropX/200,top=(h-rh)/2+(h-rh)*cropY/200;im.style.width=rw+'px';im.style.height=rh+'px';im.style.left=left+'px';im.style.top=top+'px'}
