@@ -188,6 +188,20 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
   .editor-name-details .name-subfield-input{width:100%;min-height:27px;text-align:right}
 }
 
+
+/* PC 프로필 상단 세로 균형 조정: 대표 이미지는 고정하고 오른쪽 내용만 이동 */
+@media(min-width:641px){
+  #profileBackdrop .profile-identity{transform:translateY(12px)}
+  #profileBackdrop .profile-name-details{align-items:flex-start}
+  #profileBackdrop .profile-name-details .name-subfields{align-items:flex-start}
+  #editBackdrop .editor-name-details{align-items:flex-start}
+  #editBackdrop .editor-name-details .name-subfields{align-items:flex-start}
+}
+
+/* 방문자용 프로필에서는 사인 미등록 시 안내 문구와 테두리를 표시하지 않음 */
+#profileBackdrop .profile-signature.empty{border:0;background:transparent}
+#profileBackdrop .profile-signature.empty::after{content:none}
+
 </style>
 </head>
 <body>
