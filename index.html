@@ -31,7 +31,7 @@
 .btn:disabled{opacity:.55;cursor:wait}.sort-select,.input,textarea{width:100%;border:1px solid #deeee1;background:#fff;border-radius:4px;padding:10px 12px;color:#34483e;outline:none}
 .sort-select{width:auto;min-width:120px}.input:focus,textarea:focus,.sort-select:focus{border-color:#8bd3a2;box-shadow:0 0 0 3px #eaf9ee}
 .character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}.character-card{border:0;background:transparent;padding:0;text-align:center;color:inherit;min-width:0}
-.thumb{width:100%;aspect-ratio:1/1;border-radius:3px;background:#f0f8f1;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid #e5f0e7}
+.thumb{width:100%;aspect-ratio:1/1;border-radius:4px;background:#f0f8f1;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid #e5f0e7}
 .thumb img{width:100%;height:100%;object-fit:cover}.no-image{font-size:13px;color:#94a99a}.char-name{display:block;margin-top:9px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .empty-state{border:1px dashed #dcebe0;border-radius:5px;padding:48px 20px;text-align:center;color:#819889}.empty-state p{margin:0 0 14px}
 .footer{margin-top:60px;text-align:center;color:#94a99a;font-size:11px;padding:16px}
@@ -223,7 +223,7 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
 .world-nav-btn.active{background:transparent;box-shadow:none}
 .main{max-width:1280px;padding:30px clamp(18px,4vw,60px) 24px}
 .home-content{display:grid;grid-template-columns:minmax(0,.9fr) minmax(280px,1.1fr);align-items:start;gap:28px;width:100%;max-width:920px;margin:12px auto 0}
-.home-banner{position:relative;width:100%;max-width:420px;aspect-ratio:1/1;height:auto;align-self:start;margin:0 auto;overflow:hidden;background:transparent;flex:none}
+.home-banner{position:relative;width:100%;max-width:420px;aspect-ratio:1/1;height:auto;align-self:start;margin:0 auto;overflow:hidden;background:transparent;border-radius:4px;flex:none}
 .home-banner img{display:block;width:100%;height:100%;object-fit:cover}
 .home-banner img[hidden]{display:none}
 .home-upload{position:absolute;inset:0;display:block;cursor:pointer}
@@ -354,6 +354,16 @@ body{background:var(--page-bg)}
   color:var(--sage-deep);
   padding:6px 8px;
   margin:0 0 6px;
+  border-radius:2px;
+}
+
+/* 프로필 파츠 제목도 기본 정보·상세 항목 타이틀과 동일한 민트 */
+#profileBackdrop .parts-section > .section-label{
+  display:block;
+  background:var(--mint-soft);
+  color:var(--sage-deep);
+  padding:6px 8px;
+  margin:0 0 8px;
   border-radius:2px;
 }
 
@@ -659,7 +669,7 @@ function list(){return state[activeCategory]||[]}function displayName(c){return 
 function render(){ $('#homeView').hidden=!!activeCategory;$('#categoryView').hidden=!activeCategory;$('#mainNav').classList.toggle('active',!activeCategory);document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===activeCategory));if(!activeCategory){renderHomeText();updateAdmin();return;}
  $('#categoryTitle').textContent=categoryNames[activeCategory];const items=list().slice();if(sortMode==='name')items.sort((a,b)=>displayName(a).localeCompare(displayName(b),'ja'));if(sortMode==='age')items.sort((a,b)=>(parseFloat(a.age)||999)-(parseFloat(b.age)||999));
  const grid=$('#characterGrid');grid.innerHTML='';const canReorder=!!sessionToken&&sortMode==='manual';grid.classList.toggle('can-reorder',canReorder);$('#emptyState').hidden=items.length>0;grid.hidden=items.length===0;
- items.forEach(c=>{const b=document.createElement('button');b.className='character-card';b.dataset.id=c.id;b.draggable=canReorder;if(canReorder)b.title='드래그해서 순서 변경';const thumb=document.createElement('div');thumb.className='thumb';if(c.image){const im=document.createElement('img');im.src=rawImage(c.image);im.alt='';thumb.append(im)}else{const no=document.createElement('span');no.className='no-image';no.textContent='대표 이미지 없음';thumb.append(no)}const n=document.createElement('span');n.className='char-name';n.textContent=displayName(c);b.append(thumb,n);b.onclick=()=>{if(!grid.dataset.dragMoved)showProfile(c.id)};if(canReorder){b.addEventListener('dragstart',e=>{grid.dataset.dragMoved='';e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.id);b.classList.add('dragging')});b.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';b.classList.add('drag-over')});b.addEventListener('dragleave',()=>b.classList.remove('drag-over'));b.addEventListener('drop',async e=>{e.preventDefault();b.classList.remove('drag-over');const fromId=e.dataTransfer.getData('text/plain');const toId=c.id;if(!fromId||fromId===toId)return;const arr=list();const fromIndex=arr.findIndex(x=>x.id===fromId),toIndex=arr.findIndex(x=>x.id===toId);if(fromIndex<0||toIndex<0)return;const moved=arr.splice(fromIndex,1)[0];arr.splice(toIndex,0,moved);grid.dataset.dragMoved='yes';setTimeout(()=>{delete grid.dataset.dragMoved},250);try{await api('/api/characters',{method:'PUT',body:JSON.stringify({characters:state})});render();toast('캐릭터 순서를 저장했습니다.')}catch(err){arr.splice(toIndex,1);arr.splice(fromIndex,0,moved);render();toast('순서를 저장하지 못했습니다: '+err.message)}});b.addEventListener('dragend',()=>{b.classList.remove('dragging');grid.querySelectorAll('.drag-over').forEach(el=>el.classList.remove('drag-over'))})}grid.append(b)});
+ items.forEach(c=>{const b=document.createElement('button');b.className='character-card';b.dataset.id=c.id;b.draggable=canReorder;if(canReorder)b.title='드래그해서 순서 변경';const thumb=document.createElement('div');thumb.className='thumb';if(c.image){const im=document.createElement('img');im.src=rawImage(c.image);im.alt='';thumb.append(im)}else{const no=document.createElement('span');no.className='no-image';no.textContent='대표 이미지 없음';thumb.append(no)}const n=document.createElement('span');n.className='char-name';n.textContent=displayName(c);b.append(thumb,n);b.onclick=()=>{if(!grid.dataset.dragMoved)showProfile(c.id)};if(canReorder){b.addEventListener('dragstart',e=>{grid.dataset.dragMoved='';e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.id);b.classList.add('dragging')});b.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';grid.querySelectorAll('.character-card.drag-over').forEach(el=>el.classList.remove('drag-over'));if(b!==grid.querySelector('.character-card.dragging'))b.classList.add('drag-over')});b.addEventListener('dragleave',e=>{if(!b.contains(e.relatedTarget))b.classList.remove('drag-over')});b.addEventListener('drop',async e=>{e.preventDefault();e.stopPropagation();grid.querySelectorAll('.character-card.drag-over').forEach(el=>el.classList.remove('drag-over'));const fromId=e.dataTransfer.getData('text/plain');const toId=c.id;if(!fromId||fromId===toId)return;const arr=list();const originalOrder=arr.slice();const fromIndex=arr.findIndex(x=>x.id===fromId);if(fromIndex<0||!arr.some(x=>x.id===toId))return;const moved=arr.splice(fromIndex,1)[0];const targetIndex=arr.findIndex(x=>x.id===toId);if(targetIndex<0){arr.splice(fromIndex,0,moved);return}arr.splice(targetIndex,0,moved);grid.dataset.dragMoved='yes';setTimeout(()=>{delete grid.dataset.dragMoved},350);try{await api('/api/characters',{method:'PUT',body:JSON.stringify({characters:state})});render();toast('캐릭터 순서를 저장했습니다.')}catch(err){arr.splice(0,arr.length,...originalOrder);render();toast('순서를 저장하지 못했습니다: '+err.message)}});b.addEventListener('dragend',()=>{b.classList.remove('dragging');grid.querySelectorAll('.drag-over').forEach(el=>el.classList.remove('drag-over'))})}grid.append(b)});
  updateAdmin()}
 function go(cat){activeCategory=cat;sortMode='manual';$('#sortSelect').value='manual';render()}
 function addInfoItem(root,key,label,value){const item=document.createElement('div');item.className='info-item';const l=document.createElement('div');l.className='info-label';l.textContent=label;const v=document.createElement('div');v.className='info-value'+(!value?' blank':'');v.textContent=value||' ';item.append(l,v);root.append(item)}
