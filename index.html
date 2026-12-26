@@ -257,6 +257,73 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
 }
 @media(max-width:380px){.world-nav-items{gap:8px}.world-nav-btn{width:43px;height:43px}.world-nav-btn img{width:37px;height:37px}}
 
+
+/* 파스텔 내추럴 테마 */
+:root{
+  color:#718a7a;
+  background:#f7f8f2;
+  --page-bg:#f7f8f2;
+  --mint-soft:#e5f1e9;
+  --sage:#a8cdb9;
+  --sage-deep:#718a7a;
+  --pink-soft:#ebcbd2;
+  --line-soft:#e7eae3;
+  --text-main:#52685b;
+}
+html,body,.app,.main-content,.main-area{
+  background:var(--page-bg);
+  color:var(--text-main);
+}
+body{background:var(--page-bg)}
+.site-header{
+  background:var(--page-bg);
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+.site-header .login-link{color:var(--sage-deep)}
+.site-header .login-link:hover{color:#52685b}
+.world-nav{
+  background:var(--page-bg);
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+.world-nav-btn{background:transparent}
+.world-nav-btn.active{background:transparent;box-shadow:none}
+.home-nav{background:transparent}
+.btn{
+  border-color:#dce8df;
+  background:#fff;
+  color:var(--sage-deep);
+}
+.btn:hover{background:var(--mint-soft);border-color:var(--sage)}
+.btn-primary{
+  background:var(--sage);
+  border-color:var(--sage);
+  color:#fff;
+}
+.btn-primary:hover{
+  background:#91bda5;
+  border-color:#91bda5;
+}
+.nav-btn:hover{background:var(--mint-soft)}
+.nav-btn.active{background:var(--mint-soft);color:var(--sage-deep)}
+.input,textarea,.sort-select,
+.relationship-cell-input,.relationship-link-select{
+  border-color:var(--line-soft);
+  color:var(--text-main);
+}
+.input:focus,textarea:focus,
+.relationship-cell-input:focus{border-color:var(--sage)}
+.relationship-header{background:var(--mint-soft);color:var(--sage-deep);border-color:var(--line-soft)}
+.relationship-row{border-color:var(--line-soft)}
+.relationship-divider{background:var(--line-soft)}
+.home-text-editor textarea{border-color:var(--line-soft);background:#fff;color:var(--text-main)}
+.home-upload:after{border-color:var(--sage);color:var(--sage-deep)}
+.crop-controls input{accent-color:var(--sage-deep)}
+.toast{background:var(--sage-deep)}
+
 </style>
 </head>
 <body>
