@@ -147,6 +147,20 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
     flex-shrink:0;
   }
 }
+
+/* 프로필 콘텐츠 오른쪽 끝선 및 닫기 버튼 위치 */
+#profileBackdrop .modal{position:relative}
+#profileBackdrop .modal-head{justify-content:flex-start}
+#profileBackdrop #closeProfile{position:absolute;top:25px;right:25px;z-index:2}
+
+/* 이름 표기 영역의 오른쪽 끝을 본문 오른쪽 끝과 맞춤 */
+@media(min-width:641px){
+  #profileBackdrop .profile-identity{padding-right:0}
+}
+
+/* 관계 표의 제목 행 배경색 */
+.relationship-header{background:transparent}
+
 </style>
 </head>
 <body>
