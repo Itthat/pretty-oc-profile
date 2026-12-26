@@ -8,6 +8,7 @@
 <link id="siteFavicon" rel="icon" type="image/png" href="">
 <style>
 @font-face{font-family:'ChosunGu';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGu.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'GyeonggiMillenniumTitle';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2410-3@1.0/Title_Medium.woff') format('woff');font-weight:500;font-style:normal;font-display:swap}
 :root{font-family:'ChosunGu',sans-serif;color:#34483e;background:#fbfefb;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}
 .app{min-height:100vh;display:flex}.sidebar{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid #e8f1e9;padding:26px 15px;display:flex;flex-direction:column;gap:9px;position:sticky;top:0;height:100vh}
@@ -237,6 +238,8 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
 .home-text-panel{min-width:0;min-height:0;display:block;align-self:start}
 .home-text-display,.home-text-editor{width:100%;padding:20px 8px 12px;color:#526b5b}
 .home-text-title{margin:0 0 16px;font-size:21px;line-height:1.45;font-weight:700;color:var(--sage-deep,#718a7a)}
+.home-text-title{font-family:'GyeonggiMillenniumTitle',sans-serif;font-weight:500;transform:translateY(-5px)}
+.page-title,.profile-activity-name{font-family:'GyeonggiMillenniumTitle',sans-serif;font-weight:500}
 .home-text-body{font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
 .home-text-editor{display:flex;flex-direction:column;align-items:stretch;gap:12px}
 .home-text-editor textarea{width:100%;min-height:220px;resize:vertical;border:1px solid #e3eee5;border-radius:4px;padding:16px;background:#fff;color:#34483e;font:inherit;font-size:14px;line-height:1.8}
@@ -397,7 +400,7 @@ body{background:var(--page-bg)}
           <div id="homeTextDisplay" class="home-text-display">
             <h2 class="home-text-title">코코 마이캐릭터 프로필</h2>
             <div id="homeTextBody" class="home-text-body"></div>
-            <div class="home-text-actions"><button class="btn" id="editHomeText" type="button" hidden>글 수정</button></div>
+            <div class="home-text-actions"><button class="btn" id="editHomeText" type="button" hidden>수정</button></div>
           </div>
           <div id="homeTextEditor" class="home-text-editor" hidden>
             <h2 class="home-text-title">코코 마이캐릭터 프로필</h2>
