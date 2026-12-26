@@ -258,6 +258,24 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
 @media(max-width:380px){.world-nav-items{gap:8px}.world-nav-btn{width:43px;height:43px}.world-nav-btn img{width:37px;height:37px}}
 
 
+
+/* 프로필 기본 정보의 항목명 배경: 관계 표 헤더와 동일한 민트 */
+#profileBackdrop .info-label{
+  display:block;
+  background:var(--mint-soft);
+  color:var(--sage-deep);
+  padding:6px 8px;
+  margin:0 0 5px;
+  border-radius:2px;
+}
+
+
+/* 캐릭터 카드 드래그 순서 변경 */
+.character-grid.can-reorder .character-card{cursor:grab;touch-action:pan-y}
+.character-grid.can-reorder .character-card:active{cursor:grabbing}
+.character-card.dragging{opacity:.38}
+.character-card.drag-over .thumb{outline:3px solid var(--sage);outline-offset:3px}
+
 /* 파스텔 내추럴 테마 */
 :root{
   color:#718a7a;
@@ -362,7 +380,7 @@ body{background:var(--page-bg)}
     <section id="categoryView" hidden>
       <div class="topline"><h1 class="page-title" id="categoryTitle">아티초크</h1></div>
       <div class="list-head"><h2>캐릭터 목록</h2><div class="head-actions">
-        <select class="sort-select" id="sortSelect" aria-label="정렬"><option value="manual">지정순서</option><option value="name">이름순</option><option value="age">나이순</option></select>
+        <select class="sort-select" id="sortSelect" aria-label="정렬"><option value="manual">기본</option><option value="name">이름순</option><option value="age">나이순</option></select>
         <button class="btn btn-primary" id="addCharacter" hidden>캐릭터 추가</button>
       </div></div>
       <div class="character-grid" id="characterGrid"></div>
@@ -604,8 +622,8 @@ async function login(){if(sessionToken){try{await api('/auth/logout',{method:'PO
 function list(){return state[activeCategory]||[]}function displayName(c){return c.activityName||c.nameKo||c.nameJp||c.nameEnglish||'이름 미입력'}
 function render(){ $('#homeView').hidden=!!activeCategory;$('#categoryView').hidden=!activeCategory;$('#mainNav').classList.toggle('active',!activeCategory);document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===activeCategory));if(!activeCategory){renderHomeText();updateAdmin();return;}
  $('#categoryTitle').textContent=categoryNames[activeCategory];const items=list().slice();if(sortMode==='name')items.sort((a,b)=>displayName(a).localeCompare(displayName(b),'ja'));if(sortMode==='age')items.sort((a,b)=>(parseFloat(a.age)||999)-(parseFloat(b.age)||999));
- const grid=$('#characterGrid');grid.innerHTML='';$('#emptyState').hidden=items.length>0;grid.hidden=items.length===0;
- items.forEach(c=>{const b=document.createElement('button');b.className='character-card';b.dataset.id=c.id;const thumb=document.createElement('div');thumb.className='thumb';if(c.image){const im=document.createElement('img');im.src=rawImage(c.image);im.alt='';thumb.append(im)}else{const no=document.createElement('span');no.className='no-image';no.textContent='대표 이미지 없음';thumb.append(no)}const n=document.createElement('span');n.className='char-name';n.textContent=displayName(c);b.append(thumb,n);b.onclick=()=>showProfile(c.id);grid.append(b)});
+ const grid=$('#characterGrid');grid.innerHTML='';const canReorder=!!sessionToken&&sortMode==='manual';grid.classList.toggle('can-reorder',canReorder);$('#emptyState').hidden=items.length>0;grid.hidden=items.length===0;
+ items.forEach(c=>{const b=document.createElement('button');b.className='character-card';b.dataset.id=c.id;b.draggable=canReorder;if(canReorder)b.title='드래그해서 순서 변경';const thumb=document.createElement('div');thumb.className='thumb';if(c.image){const im=document.createElement('img');im.src=rawImage(c.image);im.alt='';thumb.append(im)}else{const no=document.createElement('span');no.className='no-image';no.textContent='대표 이미지 없음';thumb.append(no)}const n=document.createElement('span');n.className='char-name';n.textContent=displayName(c);b.append(thumb,n);b.onclick=()=>{if(!grid.dataset.dragMoved)showProfile(c.id)};if(canReorder){b.addEventListener('dragstart',e=>{grid.dataset.dragMoved='';e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.id);b.classList.add('dragging')});b.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';b.classList.add('drag-over')});b.addEventListener('dragleave',()=>b.classList.remove('drag-over'));b.addEventListener('drop',async e=>{e.preventDefault();b.classList.remove('drag-over');const fromId=e.dataTransfer.getData('text/plain');const toId=c.id;if(!fromId||fromId===toId)return;const arr=list();const fromIndex=arr.findIndex(x=>x.id===fromId),toIndex=arr.findIndex(x=>x.id===toId);if(fromIndex<0||toIndex<0)return;const moved=arr.splice(fromIndex,1)[0];arr.splice(toIndex,0,moved);grid.dataset.dragMoved='yes';setTimeout(()=>{delete grid.dataset.dragMoved},250);try{await api('/api/characters',{method:'PUT',body:JSON.stringify({characters:state})});render();toast('캐릭터 순서를 저장했습니다.')}catch(err){arr.splice(toIndex,1);arr.splice(fromIndex,0,moved);render();toast('순서를 저장하지 못했습니다: '+err.message)}});b.addEventListener('dragend',()=>{b.classList.remove('dragging');grid.querySelectorAll('.drag-over').forEach(el=>el.classList.remove('drag-over'))})}grid.append(b)});
  updateAdmin()}
 function go(cat){activeCategory=cat;sortMode='manual';$('#sortSelect').value='manual';render()}
 function addInfoItem(root,key,label,value){const item=document.createElement('div');item.className='info-item';const l=document.createElement('div');l.className='info-label';l.textContent=label;const v=document.createElement('div');v.className='info-value'+(!value?' blank':'');v.textContent=value||' ';item.append(l,v);root.append(item)}
