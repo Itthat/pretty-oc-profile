@@ -100,6 +100,7 @@
       "partsCount": 7
     }
   ],
+  "shirotsumekusa": [],
   "himipri": [
     {
       "id": "cbfe4b651-f875-4845-8de4-19cd5c115aa1",
@@ -206,7 +207,16 @@
         "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-cf931658-c7f7-444d-868f-82cd4bf12401.png",
         "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-caab0337-45c1-478b-97e2-a90636927a33.png"
       ],
-      "partsCount": 8
+      "partsCount": 8,
+      "relationships": [
+        {
+          "characterId": "c27090133-d9d2-43f1-92e5-ecd65fb6906f",
+          "characterName": "아마노가와 리마",
+          "callName": "리마",
+          "calledName": "코하네",
+          "relation": "친구"
+        }
+      ]
     },
     {
       "id": "c27090133-d9d2-43f1-92e5-ecd65fb6906f",
