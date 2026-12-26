@@ -78,6 +78,35 @@
 textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:21px;padding-top:16px;border-top:1px solid #eaf3eb}
 .helper{font-size:12px;color:#829889;line-height:1.6}.status{font-size:13px;color:#789080;line-height:1.6}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#34483e;color:#fff;padding:11px 17px;border-radius:5px;font-size:13px;z-index:60;display:none;max-width:calc(100vw - 30px);text-align:center}.toast.show{display:block}
 .crop-modal{width:min(560px,100%)}.crop-viewport{width:min(320px,100%);aspect-ratio:4/5;margin:12px auto 18px;background:repeating-conic-gradient(#f0f2f0 0% 25%,#fff 0% 50%) 50%/20px 20px;position:relative;overflow:hidden;touch-action:none;cursor:grab}.crop-viewport:active{cursor:grabbing}.crop-viewport img{position:absolute;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;pointer-events:none}.crop-controls{display:grid;gap:12px}.crop-controls label{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:12px;font-size:13px}.crop-controls input{width:100%;accent-color:#63b982}
+
+.relationship-section{margin-top:24px}
+.relationship-divider{height:1px;background:#dfeae1;width:100%;margin:22px 0 17px}
+.relationship-title{font-size:18px;font-weight:600;margin:0 0 13px}
+.relationship-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.relationship-editor-heading .section-label{margin:0}
+.relationship-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.relationship-table{min-width:680px;width:100%}
+.relationship-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;align-items:center;min-height:43px;border-bottom:1px solid #edf3ee}
+.relationship-row>div{min-width:0;padding:8px 10px;font-size:13px;overflow-wrap:anywhere}
+.relationship-header{background:#f7faf7;color:#71877a;font-size:12px;font-weight:600;border-bottom:1px solid #e3ece4}
+.relationship-header>div{font-size:12px}
+.relationship-view-row .relationship-name{font-weight:600;color:#34483e}
+.relationship-profile-link{border:0;background:transparent;color:#39875b;padding:0;text-align:left;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.relationship-empty{padding:12px 2px;color:#94a99a;font-size:13px}
+.relationship-edit-table{min-width:850px}
+.relationship-edit-table .relationship-row{grid-template-columns:1.55fr 1fr 1fr 1.2fr 48px}
+.relationship-edit-table .relationship-row>div{padding:6px}
+.relationship-cell-input{width:100%;min-width:0;border:0;border-bottom:1px solid #e5eee7;border-radius:0;background:transparent;padding:8px 3px;color:#34483e;font:inherit;font-size:13px;outline:none}
+.relationship-cell-input:focus{border-bottom-color:#8bd3a2}
+.relationship-name-cell{display:flex;align-items:center;gap:5px}
+.relationship-name-cell .relationship-cell-input{flex:1}
+.relationship-link-select{width:92px;max-width:42%;min-width:0;border:1px solid #e3ece4;border-radius:3px;background:#fff;color:#71877a;padding:6px 3px;font:inherit;font-size:11px}
+.relationship-remove{width:30px;height:30px;border:0;background:transparent;color:#b35c5c;font-size:19px;line-height:1}
+.relationship-action-heading{text-align:center}
+.relationship-editor-section{margin-top:8px}
+.relationship-editor-section .helper{margin:7px 0 10px}
+.relationship-editor-section .btn{padding:7px 10px;font-size:12px}
+
 @media(max-width:900px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sidebar{width:185px;flex-basis:185px}.main{padding:28px 22px}}
 @media(max-width:640px){#profileBackdrop .modal{padding-left:17px;padding-right:8px}.profile-layout{grid-template-columns:minmax(0,1fr);gap:14px}.profile-identity{width:100%;padding-right:0;gap:7px}#profileBasics{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.parts-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px;width:100%;max-width:100%}.parts-grid .part-slot{flex:0 0 calc((100% - 24px)/4);width:calc((100% - 24px)/4);max-width:88px}.app{display:block}.sidebar{position:sticky;top:0;z-index:10;width:100%;height:auto;flex-direction:row;align-items:center;padding:8px 10px;overflow-x:auto}.brand{display:none}.nav-btn{white-space:nowrap;padding:10px 11px;font-size:13px}.main{padding:24px 15px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.home-categories{gap:8px}.home-category-name{font-size:13px}.profile-fields,.form-grid{gap:11px}.modal{padding:17px}.profile-layout,.editor-top{grid-template-columns:minmax(112px,34%) minmax(0,1fr);gap:13px}.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-basic{grid-template-columns:repeat(2,minmax(0,1fr))}.parts-grid{gap:8px;grid-template-columns:repeat(var(--parts-count,7),minmax(0,1fr));width:100%;max-width:100%}.part-slot{width:100%;height:auto;aspect-ratio:1/1}.part-remove{width:17px;height:17px;font-size:13px;line-height:15px}.profile-identity{padding-right:82px;gap:7px}.profile-identity .name-subfields{gap:1px}.profile-identity .name-subfield{min-height:27px;padding:2px 0}.profile-activity-name{font-size:24px}.activity-input{font-size:23px}.name-subfield,.name-subfield-input{min-height:36px;padding:7px 0}.topline{align-items:flex-start}.page-title{font-size:22px}
 /* 모바일 프로필 전용 레이아웃 최종 덮어쓰기 */
@@ -126,6 +155,7 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
     <div class="brand">PROFILE</div>
     <button class="nav-btn" id="mainNav">MAIN</button>
     <button class="nav-btn" data-category="pripara">아티초크</button>
+    <button class="nav-btn" data-category="shirotsumekusa">시로츠메쿠사</button>
     <button class="nav-btn" data-category="himipri">하즈에</button>
     <button class="nav-btn" data-category="onepri">하나비라</button>
   </aside>
@@ -165,6 +195,18 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
   </div>
   <div class="parts-section"><div class="section-label">파츠</div><div class="parts-grid" id="profileParts"></div></div>
   <div class="profile-fields" id="profileFields"></div>
+  <section class="relationship-section" id="profileRelationshipSection" hidden>
+    <div class="relationship-divider"></div>
+    <h3 class="relationship-title">관계</h3>
+    <div class="relationship-scroll">
+      <div class="relationship-table relationship-view-table">
+        <div class="relationship-row relationship-header">
+          <div>캐릭터 이름</div><div>부르는 호칭</div><div>불리는 호칭</div><div>관계</div>
+        </div>
+        <div id="profileRelationships"></div>
+      </div>
+    </div>
+  </section>
   <div class="modal-actions"><button class="btn btn-danger" id="profileDelete" hidden>삭제</button><button class="btn btn-primary" id="profileEdit" hidden>수정</button></div>
 </div></div>
 
@@ -181,6 +223,22 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
   </div>
   <div class="parts-section"><div class="parts-heading"><div class="section-label">파츠</div><div class="parts-controls"><button type="button" class="parts-count-btn" id="removePartSlot" aria-label="파츠 칸 제거">−</button><button type="button" class="parts-count-btn" id="addPartSlot" aria-label="파츠 칸 추가">＋</button></div></div><div class="parts-grid" id="partsUpload"></div></div>
   <div class="form-grid" id="formFields"></div>
+  <section class="relationship-editor-section">
+    <div class="relationship-divider"></div>
+    <div class="relationship-editor-heading">
+      <div class="section-label">관계</div>
+      <button type="button" class="btn" id="addRelationship">＋ 관계 추가</button>
+    </div>
+    <p class="helper">한 줄에 한 명씩 입력합니다. 캐릭터 이름 옆 선택란에서 같은 카테고리의 등록된 프로필을 연결할 수 있습니다.</p>
+    <div class="relationship-scroll">
+      <div class="relationship-table relationship-edit-table">
+        <div class="relationship-row relationship-header">
+          <div>캐릭터 이름 / 프로필 연결</div><div>부르는 호칭</div><div>불리는 호칭</div><div>관계</div><div class="relationship-action-heading">삭제</div>
+        </div>
+        <div id="editRelationships"></div>
+      </div>
+    </div>
+  </section>
   <div class="modal-actions"><button class="btn" id="cancelEdit">취소</button><button class="btn btn-primary" id="saveCharacter">저장</button></div>
 </div></div>
 
@@ -208,7 +266,7 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
 const $=s=>document.querySelector(s);
 const API='https://pretty-oc-profile-api.iternalize.workers.dev';
 const PAGE='https://itthat.github.io/pretty-oc-profile/';
-const categoryNames={pripara:'아티초크',himipri:'하즈에',onepri:'하나비라'};
+const categoryNames={pripara:'아티초크',shirotsumekusa:'시로츠메쿠사',himipri:'하즈에',onepri:'하나비라'};
 const basicFields=[['gender','성별'],['birthday','생일'],['height','키'],['age','나이']];
 const schoolFields=[['school','학교'],['department','학년·반']];
 const fields=[
@@ -216,7 +274,7 @@ const fields=[
  ['likes','좋아하는 것'],['dislikes','싫어하는 것'],['hobbies','취미'],['skills','특기'],
  ['tmi','여담']
 ];
-let state={pripara:[],himipri:[],onepri:[]},activeCategory=null,currentId=null,editId=null,sessionToken=sessionStorage.getItem('pretty_oc_session')||'',sortMode='manual';
+let state={pripara:[],shirotsumekusa:[],himipri:[],onepri:[]},activeCategory=null,currentId=null,editId=null,sessionToken=sessionStorage.getItem('pretty_oc_session')||'',sortMode='manual';
 let selectedImage=null,selectedImageUrl=null,existingImagePath=null;
 let cropBitmap=null,cropObjectUrl=null,cropScale=1,cropX=0,cropY=0,cropDragging=false,cropPointer=null;
 let partsCount=7,existingPartsImages=Array(7).fill(null),selectedPartsImages=Array(7).fill(null),selectedPartsUrls=Array(7).fill(null);
@@ -306,7 +364,7 @@ async function uploadHomeImage(file){
     toast(e.message);
   }
 }
-async function loadPublic(){const data=await api('/api/characters');const c=data.characters||{};state={pripara:Array.isArray(c.pripara)?c.pripara:[],himipri:Array.isArray(c.himipri)?c.himipri:[],onepri:Array.isArray(c.onepri)?c.onepri:[]};render()}
+async function loadPublic(){const data=await api('/api/characters');const c=data.characters||{};state={pripara:Array.isArray(c.pripara)?c.pripara:[],shirotsumekusa:Array.isArray(c.shirotsumekusa)?c.shirotsumekusa:[],himipri:Array.isArray(c.himipri)?c.himipri:[],onepri:Array.isArray(c.onepri)?c.onepri:[]};render()}
 async function checkSession(){if(!sessionToken){updateAdmin();return}try{const r=await api('/api/me');if(!r.loggedIn)throw new Error('expired');updateAdmin()}catch{sessionToken='';sessionStorage.removeItem('pretty_oc_session');updateAdmin()}}
 function updateAdmin(){const admin=!!sessionToken;$('#loginButton').textContent=admin?'로그아웃':'로그인';document.querySelectorAll('[data-home-upload]').forEach(el=>el.hidden=!admin);$('#addCharacter').hidden=!admin;$('#emptyAdd').hidden=!admin;$('#profileEdit').hidden=!admin;$('#profileDelete').hidden=!admin}
 function randomState(){const b=crypto.getRandomValues(new Uint8Array(32));return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -334,7 +392,93 @@ function showProfile(id){
  const basics=$('#profileBasics');basics.innerHTML='';basicFields.forEach(([key,label])=>addInfoItem(basics,key,label,c[key]));
  const school=$('#profileSchool');school.innerHTML='';schoolFields.forEach(([key,label])=>addInfoItem(school,key,label,c[key]));
  const parts=$('#profileParts');parts.innerHTML='';const arr=Array.isArray(c.partsImages)?c.partsImages:[];const count=Math.max(3,Math.min(9,Number(c.partsCount)||arr.length||7));parts.style.setProperty('--parts-count',count);for(let i=0;i<count;i++){const slot=document.createElement('div');slot.className='part-slot';if(arr[i]){const im=document.createElement('img');im.src=rawImage(arr[i]);im.alt='';slot.append(im)}parts.append(slot)}
- const root=$('#profileFields');root.innerHTML='';fields.forEach(([key,label])=>{const d=document.createElement('div');d.className='field'+(['appearance','personality','tmi'].includes(key)?' full':'');const l=document.createElement('span');l.className='field-label';l.textContent=label;const v=document.createElement('div');v.className='field-value'+(!c[key]?' blank':'');v.textContent=c[key]||'';d.append(l,v);root.append(d)});open('profileBackdrop')}
+ const root=$('#profileFields');root.innerHTML='';fields.forEach(([key,label])=>{const d=document.createElement('div');d.className='field'+(['appearance','personality','tmi'].includes(key)?' full':'');const l=document.createElement('span');l.className='field-label';l.textContent=label;const v=document.createElement('div');v.className='field-value'+(!c[key]?' blank':'');v.textContent=c[key]||'';d.append(l,v);root.append(d)});
+ renderProfileRelationships(c);open('profileBackdrop')}
+
+function relationshipTarget(rel){
+  if(!rel||!rel.characterId)return null;
+  const target=list().find(x=>x.id===rel.characterId);
+  return target||null;
+}
+function renderProfileRelationships(character){
+  const section=$('#profileRelationshipSection'),root=$('#profileRelationships');
+  root.innerHTML='';
+  const rows=Array.isArray(character.relationships)?character.relationships:[];
+  section.hidden=rows.length===0;
+  rows.forEach(rel=>{
+    const row=document.createElement('div');
+    row.className='relationship-row relationship-view-row';
+    const nameCell=document.createElement('div');
+    nameCell.className='relationship-name';
+    const target=relationshipTarget(rel);
+    const name=rel.characterName|| (target?displayName(target):'');
+    if(target){
+      const link=document.createElement('button');
+      link.type='button';
+      link.className='relationship-profile-link';
+      link.textContent=name||displayName(target);
+      link.onclick=()=>{close('profileBackdrop');showProfile(target.id)};
+      nameCell.append(link);
+    }else{
+      nameCell.textContent=name;
+    }
+    const call=document.createElement('div');call.textContent=rel.callName||'';
+    const called=document.createElement('div');called.textContent=rel.calledName||'';
+    const relation=document.createElement('div');relation.textContent=rel.relation||'';
+    row.append(nameCell,call,called,relation);root.append(row);
+  });
+}
+function relationshipRowTemplate(rel={},index){
+  const row=document.createElement('div');
+  row.className='relationship-row relationship-edit-row';
+  const nameCell=document.createElement('div');
+  nameCell.className='relationship-name-cell';
+  const nameInput=document.createElement('input');
+  nameInput.type='text';nameInput.className='relationship-cell-input';nameInput.placeholder='캐릭터 이름';
+  nameInput.value=rel.characterName||'';
+  nameInput.dataset.relationshipField='characterName';
+  const select=document.createElement('select');
+  select.className='relationship-link-select';
+  select.setAttribute('aria-label','연결할 프로필');
+  const manual=document.createElement('option');manual.value='';manual.textContent='링크 없음';select.append(manual);
+  list().filter(c=>c.id!==editId).forEach(c=>{
+    const option=document.createElement('option');option.value=c.id;option.textContent=displayName(c);select.append(option);
+  });
+  select.value=rel.characterId||'';
+  if(rel.characterId&&!list().some(c=>c.id===rel.characterId))select.value='';
+  select.onchange=()=>{
+    const target=list().find(c=>c.id===select.value);
+    if(target)nameInput.value=displayName(target);
+  };
+  nameCell.append(nameInput,select);
+  const cells=[nameCell];
+  [['callName','부르는 호칭'],['calledName','불리는 호칭'],['relation','관계']].forEach(([key,placeholder])=>{
+    const cell=document.createElement('div'),input=document.createElement('input');
+    input.type='text';input.className='relationship-cell-input';input.placeholder=placeholder;
+    input.value=rel[key]||'';input.dataset.relationshipField=key;cell.append(input);cells.push(cell);
+  });
+  const action=document.createElement('div');action.style.textAlign='center';
+  const remove=document.createElement('button');remove.type='button';remove.className='relationship-remove';remove.textContent='×';remove.setAttribute('aria-label','관계 삭제');
+  remove.onclick=()=>{row.remove();renumberRelationshipRows()};
+  action.append(remove);cells.push(action);
+  row.append(...cells);
+  row.dataset.characterId=rel.characterId||'';
+  return row;
+}
+function renumberRelationshipRows(){}
+function renderEditRelationships(rows=[]){
+  const root=$('#editRelationships');root.innerHTML='';
+  rows.forEach((rel,index)=>root.append(relationshipRowTemplate(rel,index)));
+}
+function collectRelationships(){
+  return [...$('#editRelationships').querySelectorAll('.relationship-edit-row')].map(row=>{
+    const value=key=>row.querySelector(`[data-relationship-field="${key}"]`)?.value.trim()||'';
+    const select=row.querySelector('.relationship-link-select');
+    const characterId=select?.value||'';
+    return {characterId:characterId||null,characterName:value('characterName'),callName:value('callName'),calledName:value('calledName'),relation:value('relation')};
+  }).filter(rel=>rel.characterName||rel.callName||rel.calledName||rel.relation);
+}
+
 function makeField(key,label,value){
   const d=document.createElement('div');
   const full=['appearance','personality','tmi'].includes(key);
@@ -370,12 +514,12 @@ function updatePartsControls(){const remove=$('#removePartSlot'),add=$('#addPart
 function renderPartsUpload(){const root=$('#partsUpload');root.innerHTML='';root.style.setProperty('--parts-count',partsCount);for(let i=0;i<partsCount;i++){const slot=document.createElement('div');slot.className='part-slot';const src=selectedPartsUrls[i]||(existingPartsImages[i]?rawImage(existingPartsImages[i]):null);if(src){const im=document.createElement('img');im.src=src;im.alt='파츠 '+(i+1);slot.append(im);const rm=document.createElement('button');rm.type='button';rm.className='part-remove';rm.textContent='×';rm.setAttribute('aria-label','파츠 '+(i+1)+' 이미지 제거');rm.onclick=()=>{if(selectedPartsUrls[i])URL.revokeObjectURL(selectedPartsUrls[i]);selectedPartsUrls[i]=null;selectedPartsImages[i]=null;existingPartsImages[i]=null;renderPartsUpload()};slot.append(rm)}else{const lab=document.createElement('label');lab.className='part-upload';lab.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center';const plus=document.createElement('span');plus.className='part-add';plus.textContent='＋';lab.append(plus);const input=document.createElement('input');input.type='file';input.accept='image/*';input.setAttribute('aria-label','파츠 '+(i+1)+' 이미지 첨부');input.onchange=()=>{const f=input.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){toast('이미지 파일을 선택해 주세요.');return}if(f.size>15*1024*1024){toast('이미지는 15MB 이하로 선택해 주세요.');return}selectedPartsImages[i]=f;selectedPartsUrls[i]=URL.createObjectURL(f);renderPartsUpload()};lab.append(input);slot.append(lab)}root.append(slot)}updatePartsControls()}
 function addPartsSlot(){if(partsCount>=9)return;partsCount++;existingPartsImages.push(null);selectedPartsImages.push(null);selectedPartsUrls.push(null);renderPartsUpload()}
 function removePartsSlot(){if(partsCount<=3)return;const url=selectedPartsUrls.pop();if(url)URL.revokeObjectURL(url);selectedPartsImages.pop();existingPartsImages.pop();partsCount--;renderPartsUpload()}
-function openEditor(id=null){editId=id;selectedImage=null;if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=null;const c=id?list().find(x=>x.id===id):{};partsCount=Math.max(3,Math.min(9,Number(c?.partsCount)||c?.partsImages?.length||7));existingPartsImages=Array.from({length:partsCount},(_,i)=>c?.partsImages?.[i]||null);selectedPartsImages=Array(partsCount).fill(null);selectedPartsUrls=Array(partsCount).fill(null);existingImagePath=c?.image||null;$('#editTitle').textContent=id?'캐릭터 수정':'캐릭터 추가';$('#f_activityName').value=c?.activityName||c?.nameKo||'';$('#f_nameKo').value=c?.nameKo||'';$('#f_nameKanji').value=c?.nameKanji||'';$('#f_nameEnglish').value=c?.nameEnglish||'';const basics=$('#editorBasics');basics.innerHTML='';basicFields.forEach(([key,label])=>basics.append(makeField(key,label,c?.[key])));const school=$('#editorSchool');school.innerHTML='';schoolFields.forEach(([key,label])=>school.append(makeField(key,label,c?.[key])));renderImageUpload();renderPartsUpload();const root=$('#formFields');root.innerHTML='';fields.forEach(([key,label])=>root.append(makeField(key,label,c?.[key])));open('editBackdrop')}
+function openEditor(id=null){editId=id;selectedImage=null;if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=null;const c=id?list().find(x=>x.id===id):{};partsCount=Math.max(3,Math.min(9,Number(c?.partsCount)||c?.partsImages?.length||7));existingPartsImages=Array.from({length:partsCount},(_,i)=>c?.partsImages?.[i]||null);selectedPartsImages=Array(partsCount).fill(null);selectedPartsUrls=Array(partsCount).fill(null);existingImagePath=c?.image||null;$('#editTitle').textContent=id?'캐릭터 수정':'캐릭터 추가';$('#f_activityName').value=c?.activityName||c?.nameKo||'';$('#f_nameKo').value=c?.nameKo||'';$('#f_nameKanji').value=c?.nameKanji||'';$('#f_nameEnglish').value=c?.nameEnglish||'';const basics=$('#editorBasics');basics.innerHTML='';basicFields.forEach(([key,label])=>basics.append(makeField(key,label,c?.[key])));const school=$('#editorSchool');school.innerHTML='';schoolFields.forEach(([key,label])=>school.append(makeField(key,label,c?.[key])));renderImageUpload();renderPartsUpload();const root=$('#formFields');root.innerHTML='';fields.forEach(([key,label])=>root.append(makeField(key,label,c?.[key])));renderEditRelationships(Array.isArray(c?.relationships)?c.relationships:[]);open('editBackdrop')}
 async function compressImage(file,preserveTransparency=false){const img=await createImageBitmap(file);const max=1000,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);const type=preserveTransparency?'image/png':'image/jpeg';const blob=await new Promise(res=>canvas.toBlob(res,type,preserveTransparency?undefined:.88));if(!blob)throw new Error('이미지를 변환하지 못했습니다.');return blob}
 async function blobBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob)})}
 async function saveCharacter(){const button=$('#saveCharacter');button.disabled=true;button.textContent='저장 중…';try{const c=editId?list().find(x=>x.id===editId):{id:uid(),image:null};if(!c)throw new Error('캐릭터를 찾을 수 없습니다.');
  c.activityName=$('#f_activityName').value.trim();c.nameKo=$('#f_nameKo').value.trim();c.nameKanji=$('#f_nameKanji').value.trim();c.nameEnglish=$('#f_nameEnglish').value.trim();
- basicFields.forEach(([key])=>{c[key]=$('#f_'+key).value.trim()});schoolFields.forEach(([key])=>{c[key]=$('#f_'+key).value.trim()});fields.forEach(([key])=>{c[key]=$('#f_'+key).value.trim()});
+ basicFields.forEach(([key])=>{c[key]=$('#f_'+key).value.trim()});schoolFields.forEach(([key])=>{c[key]=$('#f_'+key).value.trim()});fields.forEach(([key])=>{c[key]=$('#f_'+key).value.trim()});c.relationships=collectRelationships();
  if(selectedImage){const blob=await compressImage(selectedImage);const path=`images/${activeCategory}/${c.id}.jpg`;await api('/api/images',{method:'POST',body:JSON.stringify({path,content:await blobBase64(blob)})});c.image=path}else if(!existingImagePath)c.image=null;
  for(let i=0;i<partsCount;i++){if(selectedPartsImages[i]){const blob=await compressImage(selectedPartsImages[i],true);const path=`images/${activeCategory}/${c.id}-part-${crypto.randomUUID()}.png`;await api('/api/images',{method:'POST',body:JSON.stringify({path,content:await blobBase64(blob)})});existingPartsImages[i]=path}}
  c.partsImages=existingPartsImages.slice(0,partsCount);c.partsCount=partsCount;
@@ -395,7 +539,7 @@ $('#loginButton').onclick=login;$('#addCharacter').onclick=$('#emptyAdd').onclic
 $('#closeProfile').onclick=()=>close('profileBackdrop');$('#profileEdit').onclick=()=>{const id=currentId;close('profileBackdrop');openEditor(id)};
 $('#profileDelete').onclick=()=>open('confirmBackdrop');$('#closeEdit').onclick=$('#cancelEdit').onclick=()=>{close('editBackdrop');if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);clearPartsPreviews()};
 $('#cropZoom').oninput=e=>{cropScale=Number(e.target.value);cropLayout()};$('#cropX').oninput=e=>{cropX=Number(e.target.value);cropLayout()};$('#cropY').oninput=e=>{cropY=Number(e.target.value);cropLayout()};$('#applyCrop').onclick=applyCrop;$('#closeCrop').onclick=$('#cancelCrop').onclick=closeCropEditor;$('#cropViewport').addEventListener('pointerdown',e=>{cropDragging=true;cropPointer={x:e.clientX,y:e.clientY,xv:cropX,yv:cropY};e.currentTarget.setPointerCapture(e.pointerId)});$('#cropViewport').addEventListener('pointermove',e=>{if(!cropDragging||!cropPointer)return;const rect=e.currentTarget.getBoundingClientRect();cropX=Math.max(-100,Math.min(100,cropPointer.xv+(e.clientX-cropPointer.x)*200/Math.max(1,rect.width)));cropY=Math.max(-100,Math.min(100,cropPointer.yv+(e.clientY-cropPointer.y)*200/Math.max(1,rect.height)));$('#cropX').value=String(cropX);$('#cropY').value=String(cropY);cropLayout()});['pointerup','pointercancel'].forEach(ev=>$('#cropViewport').addEventListener(ev,()=>{cropDragging=false;cropPointer=null}));
-$('#addPartSlot').onclick=addPartsSlot;$('#removePartSlot').onclick=removePartsSlot;$('#saveCharacter').onclick=saveCharacter;$('#closeConfirm').onclick=$('#cancelDelete').onclick=()=>close('confirmBackdrop');$('#confirmDelete').onclick=deleteCharacter;
+$('#addPartSlot').onclick=addPartsSlot;$('#removePartSlot').onclick=removePartsSlot;$('#addRelationship').onclick=()=>$('#editRelationships').append(relationshipRowTemplate({}));$('#saveCharacter').onclick=saveCharacter;$('#closeConfirm').onclick=$('#cancelDelete').onclick=()=>close('confirmBackdrop');$('#confirmDelete').onclick=deleteCharacter;
 (async()=>{renderHomeImages();await handleOAuthReturn();try{await loadPublic()}catch(e){toast('캐릭터 목록을 불러오지 못했습니다: '+e.message)}await checkSession()})();
 })();
 </script>
