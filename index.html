@@ -222,8 +222,8 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
 .world-nav-btn:hover img,.world-nav-btn.active img{transform:translateY(-2px) scale(1.05)}
 .world-nav-btn.active{background:transparent;box-shadow:none}
 .main{max-width:1280px;padding:30px clamp(18px,4vw,60px) 24px}
-.home-content{display:grid;grid-template-columns:minmax(0,.9fr) minmax(280px,1.1fr);align-items:stretch;gap:28px;width:100%;max-width:920px;margin:12px auto 0}
-.home-banner{position:relative;width:100%;max-width:420px;aspect-ratio:1/1;margin:0 auto;overflow:hidden;background:transparent}
+.home-content{display:grid;grid-template-columns:minmax(0,.9fr) minmax(280px,1.1fr);align-items:start;gap:28px;width:100%;max-width:920px;margin:12px auto 0}
+.home-banner{position:relative;width:100%;max-width:420px;aspect-ratio:1/1;height:auto;align-self:start;margin:0 auto;overflow:hidden;background:transparent;flex:none}
 .home-banner img{display:block;width:100%;height:100%;object-fit:cover}
 .home-banner img[hidden]{display:none}
 .home-upload{position:absolute;inset:0;display:block;cursor:pointer}
@@ -234,11 +234,14 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
 .home-banner.has-image .home-upload:hover:after{opacity:1}
 .home-image-remove{position:absolute;right:9px;top:9px;z-index:3;width:30px;height:30px;border:0;border-radius:50%;background:#26342ccc;color:#fff;font-size:20px;line-height:1}
 .home-image-remove[hidden]{display:none}
-.home-text-panel{min-width:0;min-height:280px;display:flex;align-items:stretch}
-.home-text-display{width:100%;padding:18px 8px;color:#526b5b;font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
-.home-text-editor{width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.home-text-editor textarea{width:100%;min-height:280px;resize:vertical;border:1px solid #e3eee5;border-radius:4px;padding:16px;background:#fff;color:#34483e;font:inherit;font-size:14px;line-height:1.8}
-.home-text-editor[hidden]{display:none}
+.home-text-panel{min-width:0;min-height:0;display:block;align-self:start}
+.home-text-display,.home-text-editor{width:100%;padding:20px 8px 12px;color:#526b5b}
+.home-text-title{margin:0 0 16px;font-size:21px;line-height:1.45;font-weight:700;color:var(--sage-deep,#718a7a)}
+.home-text-body{font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.home-text-editor{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.home-text-editor textarea{width:100%;min-height:220px;resize:vertical;border:1px solid #e3eee5;border-radius:4px;padding:16px;background:#fff;color:#34483e;font:inherit;font-size:14px;line-height:1.8}
+.home-text-actions{display:flex;justify-content:flex-end;gap:8px;width:100%}
+.home-text-editor[hidden],.home-text-display[hidden]{display:none}
 .crop-viewport.home-crop{aspect-ratio:1/1}
 @media(max-width:760px){
   .site-header{height:52px;padding:0 14px}
@@ -251,8 +254,9 @@ textarea{resize:vertical;min-height:75px}.modal-actions{display:flex;justify-con
   .main{padding:22px 15px}
   .home-content{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:6px}
   .home-banner{width:min(100%,380px)}
-  .home-text-panel{min-height:180px}
-  .home-text-display{padding:12px 4px}
+  .home-text-panel{min-height:0}
+  .home-text-display,.home-text-editor{padding:15px 4px 10px}
+  .home-text-title{font-size:20px;margin-bottom:12px}
   .home-text-editor textarea{min-height:180px}
 }
 @media(max-width:380px){.world-nav-items{gap:8px}.world-nav-btn{width:43px;height:43px}.world-nav-btn img{width:37px;height:37px}}
@@ -380,10 +384,18 @@ body{background:var(--page-bg)}
           <button class="home-image-remove" id="removeHomeImage" type="button" aria-label="메인 사진 삭제" hidden>×</button>
         </div>
         <div class="home-text-panel">
-          <div id="homeTextDisplay" class="home-text-display"></div>
+          <div id="homeTextDisplay" class="home-text-display">
+            <h2 class="home-text-title">코코 마이캐릭터 프로필</h2>
+            <div id="homeTextBody" class="home-text-body"></div>
+            <div class="home-text-actions"><button class="btn" id="editHomeText" type="button" hidden>글 수정</button></div>
+          </div>
           <div id="homeTextEditor" class="home-text-editor" hidden>
+            <h2 class="home-text-title">코코 마이캐릭터 프로필</h2>
             <textarea id="homeTextInput" rows="9" placeholder="사이트 소개나 주의사항을 입력해 주세요."></textarea>
-            <button class="btn btn-primary" id="saveHomeText" type="button">글 저장</button>
+            <div class="home-text-actions">
+              <button class="btn" id="cancelHomeText" type="button">취소</button>
+              <button class="btn btn-primary" id="saveHomeText" type="button">저장</button>
+            </div>
           </div>
         </div>
       </div>
@@ -566,20 +578,33 @@ function headers(){return {'Content-Type':'application/json',...(sessionToken?{A
 async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{...headers(),...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||`서버 오류 (${r.status})`);return data}
 function rawImage(path){return `https://raw.githubusercontent.com/Itthat/pretty-oc-profile/main/${path}`}
 
+let homeTextEditing=false;
 function renderHomeText(){
-  const display=$('#homeTextDisplay'),editor=$('#homeTextEditor'),input=$('#homeTextInput');
-  if(!display||!editor||!input)return;
-  display.textContent=state.homeText||'';
+  const display=$('#homeTextDisplay'),editor=$('#homeTextEditor'),input=$('#homeTextInput'),body=$('#homeTextBody');
+  if(!display||!editor||!input||!body)return;
+  body.textContent=state.homeText||'';
   input.value=state.homeText||'';
+  display.hidden=homeTextEditing;
+  editor.hidden=!homeTextEditing;
+  $('#editHomeText').hidden=!sessionToken||homeTextEditing;
+}
+function startHomeTextEdit(){
+  if(!sessionToken)return;
+  $('#homeTextInput').value=state.homeText||'';
+  homeTextEditing=true;renderHomeText();
+}
+function cancelHomeTextEdit(){
+  homeTextEditing=false;renderHomeText();
 }
 async function saveHomeText(){
   const button=$('#saveHomeText');
   const previous=button.textContent;
   button.disabled=true;button.textContent='저장 중…';
   try{
-    state.homeText=$('#homeTextInput').value;
-    await api('/api/characters',{method:'PUT',body:JSON.stringify({characters:state})});
-    renderHomeText();
+    const nextText=$('#homeTextInput').value;
+    await api('/api/characters',{method:'PUT',body:JSON.stringify({characters:{...state,homeText:nextText}})});
+    state.homeText=nextText;
+    homeTextEditing=false;renderHomeText();
     toast('메인 소개글을 저장했습니다.');
   }catch(e){
     toast(e.message);
@@ -620,7 +645,7 @@ async function removeHomeImage(){
 }
 async function loadPublic(){const data=await api('/api/characters');const c=data.characters||{};state={pripara:Array.isArray(c.pripara)?c.pripara:[],shirotsumekusa:Array.isArray(c.shirotsumekusa)?c.shirotsumekusa:[],himipri:Array.isArray(c.himipri)?c.himipri:[],onepri:Array.isArray(c.onepri)?c.onepri:[],homeText:typeof c.homeText==='string'?c.homeText:'',homeImageHidden:!!c.homeImageHidden};renderHomeText();renderHomeImages();render()}
 async function checkSession(){if(!sessionToken){updateAdmin();return}try{const r=await api('/api/me');if(!r.loggedIn)throw new Error('expired');updateAdmin()}catch{sessionToken='';sessionStorage.removeItem('pretty_oc_session');updateAdmin()}}
-function updateAdmin(){const admin=!!sessionToken;$('#loginButton').textContent=admin?'로그아웃':'로그인';document.querySelectorAll('[data-home-upload]').forEach(el=>el.hidden=!admin);$('#removeHomeImage').hidden=!admin||$('#homeBannerImage').hidden;$('#homeTextDisplay').hidden=admin;$('#homeTextEditor').hidden=!admin;$('#homeTextInput').value=state.homeText||'';$('#addCharacter').hidden=!admin;$('#emptyAdd').hidden=!admin;$('#profileEdit').hidden=!admin;$('#profileDelete').hidden=!admin}
+function updateAdmin(){const admin=!!sessionToken;$('#loginButton').textContent=admin?'로그아웃':'로그인';document.querySelectorAll('[data-home-upload]').forEach(el=>el.hidden=!admin);$('#removeHomeImage').hidden=!admin||$('#homeBannerImage').hidden;$('#editHomeText').hidden=!admin||homeTextEditing;$('#addCharacter').hidden=!admin;$('#emptyAdd').hidden=!admin;$('#profileEdit').hidden=!admin;$('#profileDelete').hidden=!admin;renderHomeText()}
 function randomState(){const b=crypto.getRandomValues(new Uint8Array(32));return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function handleOAuthReturn(){const u=new URL(location.href),code=u.searchParams.get('auth_code'),stateParam=u.searchParams.get('state');if(u.searchParams.has('login_error')){toast('GitHub 로그인에 실패했습니다. 다시 시도해 주세요.');history.replaceState({},'',PAGE);return}if(!code)return;
  const expected=sessionStorage.getItem('pretty_oc_oauth_state');if(!expected||expected!==stateParam){toast('로그인 확인 정보가 일치하지 않습니다. 다시 로그인해 주세요.');history.replaceState({},'',PAGE);return}
@@ -797,7 +822,7 @@ document.querySelectorAll('[data-home-image]').forEach(input=>{
     input.value='';
   };
 });
-$('#mainNav').onclick=()=>{activeCategory=null;render()};$('#saveHomeText').onclick=saveHomeText;$('#removeHomeImage').onclick=removeHomeImage;$('#sortSelect').onchange=e=>{sortMode=e.target.value;render()};
+$('#mainNav').onclick=()=>{activeCategory=null;render()};$('#editHomeText').onclick=startHomeTextEdit;$('#cancelHomeText').onclick=cancelHomeTextEdit;$('#saveHomeText').onclick=saveHomeText;$('#removeHomeImage').onclick=removeHomeImage;$('#sortSelect').onchange=e=>{sortMode=e.target.value;render()};
 $('#loginButton').onclick=login;$('#addCharacter').onclick=$('#emptyAdd').onclick=()=>openEditor();
 $('#closeProfile').onclick=()=>close('profileBackdrop');$('#profileEdit').onclick=()=>{const id=currentId;close('profileBackdrop');openEditor(id)};
 $('#profileDelete').onclick=()=>open('confirmBackdrop');$('#closeEdit').onclick=$('#cancelEdit').onclick=()=>{close('editBackdrop');if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);if(selectedSignatureUrl)URL.revokeObjectURL(selectedSignatureUrl);selectedSignatureUrl=null;selectedSignature=null;clearPartsPreviews()};
