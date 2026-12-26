@@ -318,5 +318,6 @@
       "partsCount": 7
     }
   ],
-  "homeText": "냐냐"
+  "homeText": "냐냐",
+  "homeImageHidden": false
 }
