@@ -2,7 +2,7 @@
   "pripara": [
     {
       "id": "c77bb2909-45d3-4b95-b670-1e9cb56f1717",
-      "image": "images/pripara/c77bb2909-45d3-4b95-b670-1e9cb56f1717.jpg",
+      "image": "images/artichoke/c77bb2909-45d3-4b95-b670-1e9cb56f1717.jpg",
       "activityName": "코하네",
       "nameKo": "",
       "nameKanji": "",
@@ -35,7 +35,7 @@
     },
     {
       "id": "c4435e8b9-bc82-4242-ada5-f5d8b206273c",
-      "image": "images/pripara/c4435e8b9-bc82-4242-ada5-f5d8b206273c.jpg",
+      "image": "images/artichoke/c4435e8b9-bc82-4242-ada5-f5d8b206273c.jpg",
       "activityName": "아케미",
       "nameKo": "",
       "nameKanji": "",
@@ -68,7 +68,7 @@
     },
     {
       "id": "c21b1046a-7525-4036-a6e5-a74c0379afb7",
-      "image": "images/pripara/c21b1046a-7525-4036-a6e5-a74c0379afb7.jpg",
+      "image": "images/artichoke/c21b1046a-7525-4036-a6e5-a74c0379afb7.jpg",
       "activityName": "루리",
       "nameKo": "",
       "nameKanji": "",
@@ -140,7 +140,7 @@
   "himipri": [
     {
       "id": "cbfe4b651-f875-4845-8de4-19cd5c115aa1",
-      "image": "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1.jpg",
+      "image": "images/hazue/cbfe4b651-f875-4845-8de4-19cd5c115aa1.jpg",
       "activityName": "코하네",
       "nameKo": "나츠메 코하네",
       "nameKanji": "夏目 小羽",
@@ -161,19 +161,19 @@
       "skills": "",
       "tmi": "",
       "partsImages": [
-        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-1500c6f1-9ede-48cd-b6ae-bb5136ca59fe.png",
-        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-9c7b8236-b656-4369-bbfc-56a197fb4260.png",
-        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-f7d85132-21bc-4b49-96ff-070fcd391c8f.png",
-        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-c7762355-fcc8-447e-b04e-ef8df56cd419.png",
-        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-33515fdd-0f81-46c1-8573-44f6bf23ae3f.png",
-        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-6a145e2d-244e-4013-89ce-7feafb1d42ae.png",
-        "images/himipri/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-c482029b-0569-468f-886f-3dae58aabd94.png"
+        "images/hazue/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-1500c6f1-9ede-48cd-b6ae-bb5136ca59fe.png",
+        "images/hazue/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-9c7b8236-b656-4369-bbfc-56a197fb4260.png",
+        "images/hazue/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-f7d85132-21bc-4b49-96ff-070fcd391c8f.png",
+        "images/hazue/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-c7762355-fcc8-447e-b04e-ef8df56cd419.png",
+        "images/hazue/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-33515fdd-0f81-46c1-8573-44f6bf23ae3f.png",
+        "images/hazue/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-6a145e2d-244e-4013-89ce-7feafb1d42ae.png",
+        "images/hazue/cbfe4b651-f875-4845-8de4-19cd5c115aa1-part-c482029b-0569-468f-886f-3dae58aabd94.png"
       ],
       "partsCount": 7
     },
     {
       "id": "c5d5ee94f-4319-4884-8477-3ca1af030ee0",
-      "image": "images/himipri/c5d5ee94f-4319-4884-8477-3ca1af030ee0.jpg",
+      "image": "images/hazue/c5d5ee94f-4319-4884-8477-3ca1af030ee0.jpg",
       "activityName": "리마",
       "nameKo": "아마노가와 리마",
       "nameKanji": "天ノ川 りま",
@@ -194,13 +194,13 @@
       "skills": "",
       "tmi": "",
       "partsImages": [
-        "images/himipri/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-12867cbc-2f5c-40c2-8790-44d6a65015f5.png",
-        "images/himipri/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-3e54a2c5-2758-4b6a-9b4b-e3fdd560f1a1.png",
-        "images/himipri/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-5edc68f8-b673-4b97-ab85-33b5c126207c.png",
-        "images/himipri/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-98ddb62e-1658-4379-93b5-00c5faf63454.png",
-        "images/himipri/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-7a6de9bc-908f-4b5e-ad46-5aace3730698.png",
-        "images/himipri/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-c00fec70-8937-484f-85a6-f4040eeb9716.png",
-        "images/himipri/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-7b0c045b-fd4a-445f-b535-0b318348d734.png"
+        "images/hazue/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-12867cbc-2f5c-40c2-8790-44d6a65015f5.png",
+        "images/hazue/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-3e54a2c5-2758-4b6a-9b4b-e3fdd560f1a1.png",
+        "images/hazue/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-5edc68f8-b673-4b97-ab85-33b5c126207c.png",
+        "images/hazue/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-98ddb62e-1658-4379-93b5-00c5faf63454.png",
+        "images/hazue/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-7a6de9bc-908f-4b5e-ad46-5aace3730698.png",
+        "images/hazue/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-c00fec70-8937-484f-85a6-f4040eeb9716.png",
+        "images/hazue/c5d5ee94f-4319-4884-8477-3ca1af030ee0-part-7b0c045b-fd4a-445f-b535-0b318348d734.png"
       ],
       "partsCount": 7
     }
@@ -208,7 +208,7 @@
   "onepri": [
     {
       "id": "c61160c58-69c8-4859-a582-fb864efdb8d7",
-      "image": "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7.jpg",
+      "image": "images/hanabira/c61160c58-69c8-4859-a582-fb864efdb8d7.jpg",
       "nameKo": "나츠메 코하네",
       "nameEnglish": "Natsume Kohane",
       "nameKanji": "夏目 小羽",
@@ -229,14 +229,14 @@
       "skills": "다른 사람들 도와주기",
       "tmi": "1인칭은 'こはね'이다.",
       "partsImages": [
-        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-f104f262-2f07-467d-b8b5-38a60b66878d.png",
-        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-9397b2f4-2439-4e6a-bcd2-e7a7ffe049b2.png",
-        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-70c25537-49b6-4acf-998d-0899d749f937.png",
-        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-c3672056-784c-4de5-83cc-b8f2f81a94f1.png",
-        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-01fbce43-cd6d-4a9f-975f-daf36e98c0fc.png",
-        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-13c686b1-9a07-4800-9b1a-fbd5050c4091.png",
-        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-cf931658-c7f7-444d-868f-82cd4bf12401.png",
-        "images/onepri/c61160c58-69c8-4859-a582-fb864efdb8d7-part-caab0337-45c1-478b-97e2-a90636927a33.png"
+        "images/hanabira/c61160c58-69c8-4859-a582-fb864efdb8d7-part-f104f262-2f07-467d-b8b5-38a60b66878d.png",
+        "images/hanabira/c61160c58-69c8-4859-a582-fb864efdb8d7-part-9397b2f4-2439-4e6a-bcd2-e7a7ffe049b2.png",
+        "images/hanabira/c61160c58-69c8-4859-a582-fb864efdb8d7-part-70c25537-49b6-4acf-998d-0899d749f937.png",
+        "images/hanabira/c61160c58-69c8-4859-a582-fb864efdb8d7-part-c3672056-784c-4de5-83cc-b8f2f81a94f1.png",
+        "images/hanabira/c61160c58-69c8-4859-a582-fb864efdb8d7-part-01fbce43-cd6d-4a9f-975f-daf36e98c0fc.png",
+        "images/hanabira/c61160c58-69c8-4859-a582-fb864efdb8d7-part-13c686b1-9a07-4800-9b1a-fbd5050c4091.png",
+        "images/hanabira/c61160c58-69c8-4859-a582-fb864efdb8d7-part-cf931658-c7f7-444d-868f-82cd4bf12401.png",
+        "images/hanabira/c61160c58-69c8-4859-a582-fb864efdb8d7-part-caab0337-45c1-478b-97e2-a90636927a33.png"
       ],
       "partsCount": 8,
       "relationships": [
@@ -251,7 +251,7 @@
     },
     {
       "id": "c27090133-d9d2-43f1-92e5-ecd65fb6906f",
-      "image": "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f.jpg",
+      "image": "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f.jpg",
       "activityName": "리마",
       "nameKo": "아마노가와 리마",
       "nameKanji": "天ノ川 りま",
@@ -272,19 +272,19 @@
       "skills": "단거리 달리기",
       "tmi": "1인칭은 'あたし'이다.",
       "partsImages": [
-        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-b78081fe-46f4-4649-8498-84c9e54e2d74.png",
-        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-418b3153-41f0-49d8-a93f-0a98fa7bf21c.png",
-        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-28424ed4-e718-48c4-94d5-c326a111b7b7.png",
-        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-53eaac45-87f5-415b-898c-01d4217f4460.png",
-        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-900e8b8f-9379-462c-88e3-40c0298fb2dc.png",
-        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-0e3dcaf8-db0c-4b95-bb87-da93742f7f34.png",
-        "images/onepri/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-84600a73-5854-4e24-a3f3-42756ed5418c.png"
+        "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-b78081fe-46f4-4649-8498-84c9e54e2d74.png",
+        "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-418b3153-41f0-49d8-a93f-0a98fa7bf21c.png",
+        "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-28424ed4-e718-48c4-94d5-c326a111b7b7.png",
+        "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-53eaac45-87f5-415b-898c-01d4217f4460.png",
+        "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-900e8b8f-9379-462c-88e3-40c0298fb2dc.png",
+        "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-0e3dcaf8-db0c-4b95-bb87-da93742f7f34.png",
+        "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-84600a73-5854-4e24-a3f3-42756ed5418c.png"
       ],
       "partsCount": 7
     },
     {
       "id": "c332613df-5b90-4a2b-b272-5ba17781391f",
-      "image": "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f.jpg",
+      "image": "images/hanabira/c332613df-5b90-4a2b-b272-5ba17781391f.jpg",
       "activityName": "나노",
       "nameKo": "메무로 나노",
       "nameKanji": "芽室 なの",
@@ -305,19 +305,19 @@
       "skills": "바느질",
       "tmi": "1인칭은 '私'이다.",
       "partsImages": [
-        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-59f8a288-caf6-4daa-8213-df35f90a8287.png",
-        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-913fff9e-c4eb-4159-966c-0c9ab57adec9.png",
-        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-1d090b2e-bec6-441e-a75f-2da48cd85605.png",
-        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-4aecc57a-4891-4ea4-9237-53aaf9fd6ca5.png",
-        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-8fd252ea-2ed3-40f9-b8d6-6d8b6c417cc7.png",
-        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-5fc7adda-4d83-4412-b2d3-e3ad3b0a2c93.png",
-        "images/onepri/c332613df-5b90-4a2b-b272-5ba17781391f-part-ef50a8df-668d-4066-89cc-edf2202afd8a.png"
+        "images/hanabira/c332613df-5b90-4a2b-b272-5ba17781391f-part-59f8a288-caf6-4daa-8213-df35f90a8287.png",
+        "images/hanabira/c332613df-5b90-4a2b-b272-5ba17781391f-part-913fff9e-c4eb-4159-966c-0c9ab57adec9.png",
+        "images/hanabira/c332613df-5b90-4a2b-b272-5ba17781391f-part-1d090b2e-bec6-441e-a75f-2da48cd85605.png",
+        "images/hanabira/c332613df-5b90-4a2b-b272-5ba17781391f-part-4aecc57a-4891-4ea4-9237-53aaf9fd6ca5.png",
+        "images/hanabira/c332613df-5b90-4a2b-b272-5ba17781391f-part-8fd252ea-2ed3-40f9-b8d6-6d8b6c417cc7.png",
+        "images/hanabira/c332613df-5b90-4a2b-b272-5ba17781391f-part-5fc7adda-4d83-4412-b2d3-e3ad3b0a2c93.png",
+        "images/hanabira/c332613df-5b90-4a2b-b272-5ba17781391f-part-ef50a8df-668d-4066-89cc-edf2202afd8a.png"
       ],
       "partsCount": 7
     },
     {
       "id": "cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec",
-      "image": "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec.jpg",
+      "image": "images/hanabira/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec.jpg",
       "activityName": "하아토",
       "nameKo": "키다 신",
       "nameKanji": "黄田 心",
@@ -338,13 +338,13 @@
       "skills": "",
       "tmi": "1인칭은 '私'이다.",
       "partsImages": [
-        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-8ae8404b-4672-426d-9303-5532f5181c6a.png",
-        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-e4d97bf6-d567-47df-81e4-7fad70228b7a.png",
-        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-31d6704e-305a-445a-ba5d-e2ef0d3805e4.png",
-        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-11ffb366-918a-4b43-b6b9-cd53f57f0ff4.png",
-        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-5491ad54-853f-41c8-a2c8-032022611831.png",
-        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-fdd3fa08-be03-4475-bed7-e6d67df3b88a.png",
-        "images/onepri/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-92550afd-74eb-487c-9e3b-cb66547b651c.png"
+        "images/hanabira/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-8ae8404b-4672-426d-9303-5532f5181c6a.png",
+        "images/hanabira/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-e4d97bf6-d567-47df-81e4-7fad70228b7a.png",
+        "images/hanabira/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-31d6704e-305a-445a-ba5d-e2ef0d3805e4.png",
+        "images/hanabira/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-11ffb366-918a-4b43-b6b9-cd53f57f0ff4.png",
+        "images/hanabira/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-5491ad54-853f-41c8-a2c8-032022611831.png",
+        "images/hanabira/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-fdd3fa08-be03-4475-bed7-e6d67df3b88a.png",
+        "images/hanabira/cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec-part-92550afd-74eb-487c-9e3b-cb66547b651c.png"
       ],
       "partsCount": 7
     }
