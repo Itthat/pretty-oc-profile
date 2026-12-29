@@ -358,21 +358,21 @@
           "characterId": "c61160c58-69c8-4859-a582-fb864efdb8d7",
           "characterName": "나츠메 코하네",
           "callName": "코하네",
-          "calledName": "리마 언니",
+          "calledName": "나노 언니",
           "relation": "친구"
         },
         {
           "characterId": "c27090133-d9d2-43f1-92e5-ecd65fb6906f",
           "characterName": "아마노가와 리마",
-          "callName": "",
-          "calledName": "리마쨩",
+          "callName": "리마",
+          "calledName": "나쨩 언니",
           "relation": "친구"
         },
         {
           "characterId": "cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec",
           "characterName": "키다 신",
-          "callName": "",
-          "calledName": "",
+          "callName": "키다 선배 / 하아토 선배",
+          "calledName": "메무로 둘째 쨩",
           "relation": "친구"
         }
       ],
