@@ -764,7 +764,7 @@ function relationshipRowTemplate(rel={},index){
   if(rel.characterId&&!list().some(c=>c.id===rel.characterId))select.value='';
   select.onchange=()=>{
     const target=list().find(c=>c.id===select.value);
-    if(target)nameInput.value=displayName(target);
+    if(target)nameInput.value=target.nameKo||'';
   };
   nameCell.append(nameInput,select);
   const cells=[nameCell];
