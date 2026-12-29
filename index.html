@@ -370,7 +370,53 @@ body{background:var(--page-bg)}
   border-radius:2px;
 }
 
-</style>
+
+
+/* 사인 편집창: 안내 문구가 좁은 세로 칸으로 찌그러지지 않도록 고정 */
+#cropBackdrop .crop-modal{
+  display:block;
+  box-sizing:border-box;
+  width:min(560px,calc(100vw - 36px));
+  min-width:0;
+}
+#cropBackdrop .crop-modal > .helper{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  writing-mode:horizontal-tb;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:keep-all;
+  box-sizing:border-box;
+  margin:0 0 12px;
+}
+#cropBackdrop .crop-viewport{
+  display:block;
+  flex:none;
+  margin-left:auto;
+  margin-right:auto;
+}
+#cropBackdrop .crop-controls{
+  display:grid;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+#cropBackdrop .crop-controls label{
+  display:grid;
+  grid-template-columns:90px minmax(0,1fr);
+  min-width:0;
+}
+#cropBackdrop .crop-controls input{min-width:0}
+
+/* 사인 이미지 자체에 테두리나 흰 사각 배경을 덧씌우지 않음 */
+.profile-signature:not(.empty),
+.editor-signature-upload.has-signature{
+  border:0 !important;
+  background:transparent !important;
+}
+\n</style>
 </head>
 <body>
 <div class="app">
@@ -824,6 +870,7 @@ function makeField(key,label,value){
 function renderSignatureUpload(){
  const box=$('#signatureUpload');box.innerHTML='';
  const src=selectedSignatureUrl||(existingSignaturePath?rawImage(existingSignaturePath):null);
+ box.classList.toggle('has-signature',!!src);
  if(src){const im=document.createElement('img');im.src=src;im.alt='사인 이미지 미리보기';box.append(im);const rm=document.createElement('button');rm.type='button';rm.className='image-remove';rm.textContent='×';rm.onclick=e=>{e.preventDefault();e.stopPropagation();if(selectedSignatureUrl)URL.revokeObjectURL(selectedSignatureUrl);selectedSignatureUrl=null;selectedSignature=null;existingSignaturePath=null;renderSignatureUpload()};box.append(rm)}
  else{const lab=document.createElement('div');lab.className='upload-label';lab.innerHTML='<span style="font-size:23px">＋</span><span>사인 이미지</span>';box.append(lab)}
  const input=document.createElement('input');input.type='file';input.accept='image/*';input.setAttribute('aria-label','사인 이미지 선택');input.onchange=()=>{const f=input.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){toast('이미지 파일을 선택해 주세요.');return}if(f.size>15*1024*1024){toast('이미지는 15MB 이하로 선택해 주세요.');return}if(selectedSignatureUrl)URL.revokeObjectURL(selectedSignatureUrl);openCropEditor(f,'signature')};box.append(input);
