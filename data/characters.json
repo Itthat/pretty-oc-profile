@@ -295,7 +295,9 @@
         "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-0e3dcaf8-db0c-4b95-bb87-da93742f7f34.png",
         "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-84600a73-5854-4e24-a3f3-42756ed5418c.png"
       ],
-      "partsCount": 7
+      "partsCount": 7,
+      "relationships": [],
+      "signature": "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-signature.png"
     },
     {
       "id": "c332613df-5b90-4a2b-b272-5ba17781391f",
