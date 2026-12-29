@@ -296,7 +296,29 @@
         "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-part-84600a73-5854-4e24-a3f3-42756ed5418c.png"
       ],
       "partsCount": 7,
-      "relationships": [],
+      "relationships": [
+        {
+          "characterId": "c61160c58-69c8-4859-a582-fb864efdb8d7",
+          "characterName": "나츠메 코하네",
+          "callName": "코하쨩",
+          "calledName": "리마",
+          "relation": "친구"
+        },
+        {
+          "characterId": "c332613df-5b90-4a2b-b272-5ba17781391f",
+          "characterName": "메무로 나노",
+          "callName": "나쨩 언니",
+          "calledName": "리마",
+          "relation": "친구"
+        },
+        {
+          "characterId": "cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec",
+          "characterName": "키다 신",
+          "callName": "키다쨩 선배",
+          "calledName": "아마노가와 쨩",
+          "relation": "친구"
+        }
+      ],
       "signature": "images/hanabira/c27090133-d9d2-43f1-92e5-ecd65fb6906f-signature.png"
     },
     {
