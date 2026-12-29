@@ -415,21 +415,21 @@
           "characterId": "c61160c58-69c8-4859-a582-fb864efdb8d7",
           "characterName": "나츠메 코하네",
           "callName": "나츠메 동생 쨩",
-          "calledName": "",
+          "calledName": "신 언니 / 하아토 언니",
           "relation": "친구"
         },
         {
           "characterId": "c27090133-d9d2-43f1-92e5-ecd65fb6906f",
           "characterName": "아마노가와 리마",
           "callName": "아마노가와 동생 쨩",
-          "calledName": "",
+          "calledName": "키다쨩 선배 / 하트쨩 선배",
           "relation": "친구"
         },
         {
           "characterId": "c332613df-5b90-4a2b-b272-5ba17781391f",
           "characterName": "메무로 나노",
           "callName": "메무로 동생 쨩",
-          "calledName": "",
+          "calledName": "키다 선배 / 하아토 선배",
           "relation": "친구"
         }
       ],
