@@ -352,7 +352,31 @@
         "images/hanabira/c332613df-5b90-4a2b-b272-5ba17781391f-part-5fc7adda-4d83-4412-b2d3-e3ad3b0a2c93.png",
         "images/hanabira/c332613df-5b90-4a2b-b272-5ba17781391f-part-ef50a8df-668d-4066-89cc-edf2202afd8a.png"
       ],
-      "partsCount": 7
+      "partsCount": 7,
+      "relationships": [
+        {
+          "characterId": "c61160c58-69c8-4859-a582-fb864efdb8d7",
+          "characterName": "나츠메 코하네",
+          "callName": "코하네",
+          "calledName": "리마 언니",
+          "relation": "친구"
+        },
+        {
+          "characterId": "c27090133-d9d2-43f1-92e5-ecd65fb6906f",
+          "characterName": "아마노가와 리마",
+          "callName": "",
+          "calledName": "리마쨩",
+          "relation": "친구"
+        },
+        {
+          "characterId": "cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec",
+          "characterName": "키다 신",
+          "callName": "",
+          "calledName": "",
+          "relation": "친구"
+        }
+      ],
+      "signature": null
     },
     {
       "id": "cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec",
