@@ -253,6 +253,13 @@
           "callName": "나노 언니",
           "calledName": "코하네",
           "relation": "친구"
+        },
+        {
+          "characterId": "cb190c25f-a65f-4e6d-b5b6-3db9e1a3d8ec",
+          "characterName": "키다 신",
+          "callName": "신 언니 / 하아토 언니",
+          "calledName": "나츠메 동생 쨩",
+          "relation": "친구"
         }
       ],
       "signature": null
